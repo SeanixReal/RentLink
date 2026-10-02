@@ -36,7 +36,7 @@ RentLink is a records-and-tracking system, not a payment processor. Money moves 
 - Target scale from the SRS: at least 10 properties, 100 tenant accounts, 1,000 payment records.
 - Each tenant is assigned to one unit under one landlord at a time.
 - Rent is collected outside the system: physical rent collection, money transfers, inspections and repairs all happen outside the application boundary.
-- Planned production stack (not part of this build): React front end, Supabase/PostgreSQL, Vercel.
+- Planned production stack: React front end, Supabase/PostgreSQL, Vercel. This UI prototype is already hosted on Vercel; the Supabase backend is not part of this build.
 
 ## Capabilities and Constraints
 

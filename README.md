@@ -4,11 +4,20 @@
 
 A clickable, front-end-only prototype built from the RentLink SRS. There is **no backend**: all data is
 synthetic, lives in the browser (saved to `localStorage`, resettable), and sign-in and access rules are
-enforced on the client for demonstration only. The planned production stack (React, Supabase/PostgreSQL,
-Vercel) is not part of this build.
+enforced on the client for demonstration only. The planned Supabase/PostgreSQL backend is not part of this
+build; the front end is already hosted on Vercel (below).
 
 Four roles are covered, following the updated Requirements Analysis: **Landlord / Property Manager**,
 **Tenant**, **Maintenance Staff** and **System Admin**.
+
+## Live demo
+
+**https://rentlink-topaz.vercel.app** (sample data only; nothing is stored on a server).
+
+Hosted on Vercel from this repository: every push to `main` redeploys automatically, using the build and
+single-page-app rewrites in `vercel.json`. Share the address above. The per-deployment and per-branch URLs
+that Vercel lists are behind Vercel sign-in. The GitHub repository is private; add teammates under
+Settings → Collaborators.
 
 ## Run it
 
