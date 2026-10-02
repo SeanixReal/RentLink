@@ -1,0 +1,13 @@
+/*
+  Atkinson Hyperlegible has no peso sign. "RL Peso" is a tiny subset of Noto Sans / Work Sans
+  (SIL Open Font License) holding only U+20B1, declared as the fallback family so the
+  currency symbol still renders in a matching weight everywhere amounts appear.
+*/
+@font-face {
+  font-family: 'RL Peso';
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url('../assets/fonts/peso-work.woff2') format('woff2');
+  unicode-range: U+20B1;
+}

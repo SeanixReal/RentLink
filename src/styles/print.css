@@ -1,0 +1,105 @@
+/* Printing a receipt, a statement or a payment list: only the document, none of the app. */
+@page {
+  margin: 14mm;
+}
+
+@media print {
+  :root {
+    --desk: #ffffff;
+  }
+
+  body {
+    background: #ffffff;
+    color: var(--ink);
+  }
+
+  .rail,
+  .topbar,
+  .tabbar,
+  .scope-inline,
+  .toasts,
+  .skip-link,
+  .back-link,
+  .page-head__actions,
+  .toolbar,
+  .tabs,
+  .menu-sheet,
+  .no-print,
+  .form-actions,
+  .btn {
+    display: none !important;
+  }
+
+  .shell {
+    display: block;
+  }
+
+  .main {
+    padding: 0;
+  }
+
+  .page {
+    max-width: none;
+    gap: 16px;
+  }
+
+  .sheet--doc,
+  .receipt {
+    box-shadow: none;
+    filter: none;
+  }
+
+  .sheet__band {
+    background: #15181f !important;
+    color: #ffffff !important;
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  .stub {
+    background: #ffffff;
+  }
+
+  .tear__notch {
+    background: #ffffff;
+  }
+
+  .mark,
+  .stamp,
+  .paid-stamp {
+    -webkit-print-color-adjust: exact;
+    print-color-adjust: exact;
+  }
+
+  /* On a receipt page the receipt is the whole sheet */
+  .page:has(.receipt-wrap) .page-head {
+    display: none;
+  }
+
+  .receipt-wrap {
+    justify-items: start;
+  }
+
+  .receipt::before,
+  .receipt::after {
+    display: none;
+  }
+
+  .receipt {
+    width: 100%;
+    max-width: 440px;
+    border: 1px solid var(--ink);
+  }
+
+  .ledger-wrap {
+    border-color: var(--ink);
+  }
+
+  .ledger tbody tr {
+    break-inside: avoid;
+  }
+
+  a {
+    text-decoration: none;
+  }
+}

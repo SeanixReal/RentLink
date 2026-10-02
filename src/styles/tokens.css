@@ -1,0 +1,100 @@
+/*
+  DIRECTION CONTRACT: "The Tear-Off Statement"
+
+  THESIS: RentLink is a statement of account that only a landlord's hand can settle.
+  Confirming a payment tears the stub off, stamps PAID and numbers the receipt. It
+  refuses the category default: a rounded-card, blue KPI-tile dashboard.
+
+  OWN-WORLD: Two-ink print on white stock over a cool desk grey. Blue-black ink does the
+  work; one yellow highlighter sits behind ink text for what needs your eye; red, green
+  and blue are rubber-stamp inks for state only. Boxed small-caps fields, ruled ledgers,
+  dotted-leader summaries, perforated tear lines, 2px paper corners. Atkinson
+  Hyperlegible for everything, mono for serial numbers.
+
+  STORY: The landlord sees what is owed, confirms a payment in two moves, and both sides
+  hold the same numbered receipt. The tenant opens the app and sees one amount and one date.
+
+  FIRST VIEWPORT: Ink rail on the left. On the desk, a document header (Statement of
+  Account, month, property scope), then the Summary of Account sheet with dotted-leader
+  lines and the Amount Outstanding box, then the bills waiting to be confirmed.
+
+  FORM: Grounded candidate 5 of 7 (Statement & Stub). No staging challenger kept.
+  Seed key 45814f36.
+*/
+
+:root {
+  color-scheme: light;
+
+  /* Ink and stock */
+  --ink: #15181f;
+  --ink-hover: #2a2f3a;
+  --ink-soft: #424857;
+  --ink-faint: #6b7280;
+  --stock: #ffffff;
+  --stock-tint: #f5f6f8;
+  --desk: #e8eaee;
+  --rule: #cdd1d8;
+  --rule-soft: #e3e6ea;
+  /* The visible edge of a sheet lying under another: darker than a hairline so a stack of paper reads on the desk */
+  --edge: #b3b8c2;
+
+  /* Highlighter: always a background behind ink text */
+  --hi: #ffe14d;
+  --hi-wash: #fff4b8;
+
+  /* Stamp inks: state only */
+  --green: #0e6b45;
+  --green-wash: #e3f4ea;
+  --red: #b3261e;
+  --red-wash: #fbe7e5;
+  --blue: #1d4fb8;
+  --blue-wash: #e4ecfb;
+
+  /* Rail (second neutral layer) */
+  --rail-text: #e9ebee;
+  --rail-soft: #a9afbb;
+  --rail-rule: #2f3541;
+
+  /* Type */
+  --font-sans: 'Atkinson Hyperlegible Next Variable', 'RL Peso', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: 'Atkinson Hyperlegible Mono Variable', 'RL Peso', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
+  --fs-tiny: 0.6875rem;
+  --fs-label: 0.75rem;
+  --fs-meta: 0.8125rem;
+  --fs-ui: 0.875rem;
+  --fs-body: 1rem;
+  --fs-title: 1.125rem;
+  --fs-h2: 1.375rem;
+  --fs-h1: 1.75rem;
+  --fs-amount: 2.25rem;
+
+  /* Space (4px base) */
+  --s-1: 4px;
+  --s-2: 8px;
+  --s-3: 12px;
+  --s-4: 16px;
+  --s-5: 24px;
+  --s-6: 32px;
+  --s-7: 48px;
+  --s-8: 64px;
+
+  /* Shape */
+  --radius: 2px;
+  --bw: 1px;
+  --bw-box: 1.5px;
+
+  /* Depth: flat by default; stacked sheets only on documents; shadow only on overlays */
+  --stack: 0 1px 0 var(--edge), 0 3px 0 -1px var(--stock), 0 4px 0 -1px var(--edge);
+  --overlay: 0 12px 32px rgb(21 24 31 / 0.18);
+
+  /* Motion */
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 150ms;
+  --dur: 220ms;
+
+  /* Layout */
+  --rail-w: 248px;
+  --content-max: 1120px;
+  --tap: 44px;
+  --bottom-bar: 64px;
+}

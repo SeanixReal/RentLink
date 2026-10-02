@@ -1,0 +1,8 @@
+# One line-ending style in the repository, whatever machine each teammate uses.
+* text=auto eol=lf
+
+# Never touch binary assets.
+*.woff2 binary
+*.png binary
+*.jpg binary
+*.ico binary
