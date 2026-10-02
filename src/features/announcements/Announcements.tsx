@@ -8,7 +8,7 @@ import { useApp } from '@/store/AppStore'
 import { useLandlordScope, useTenantScope } from '@/store/scopes'
 import { Banner } from '@/ui/Banner'
 import { Button, ButtonLink } from '@/ui/Button'
-import { Band } from '@/ui/Document'
+import { PaneHead } from '@/ui/Pane'
 import { EmptyState } from '@/ui/EmptyState'
 import { SelectField, TextAreaField, TextField } from '@/ui/Field'
 import { PageHeader } from '@/ui/PageHeader'
@@ -20,11 +20,11 @@ export function NoticeCard({ announcement }: { announcement: Announcement }) {
   const { ix } = useApp()
   const property = ix.property(announcement.propertyId)
   return (
-    <article className="sheet sheet--doc notice" aria-label={announcement.title}>
-      <Band>
+    <article className="pane notice" aria-label={announcement.title}>
+      <PaneHead>
         <span>Notice</span>
-        <span className="notice__band-meta"> · {property?.name}</span>
-      </Band>
+        <span className="notice__head-meta"> · {property?.name}</span>
+      </PaneHead>
       <div className="notice__body">
         <h2 className="notice__title">{announcement.title}</h2>
         <p className="notice__text">{announcement.body}</p>
@@ -98,9 +98,9 @@ export function LandlordAnnouncementsPage() {
         meta="Post a notice for every tenant of a property. Tenants read it on their dashboard."
       />
 
-      <form ref={formRef} className="sheet form-sheet" onSubmit={onSubmit} noValidate aria-label="Post a notice">
+      <form ref={formRef} className="pane form-sheet" onSubmit={onSubmit} noValidate aria-label="Post a notice">
         <div className="form-section">
-          <h2 className="stub__title">Post a notice</h2>
+          <h2 className="pane__title">Post a notice</h2>
           {formError ? <Banner tone="error">{formError}</Banner> : null}
           <div className="form-grid">
             <SelectField

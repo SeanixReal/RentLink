@@ -13,7 +13,7 @@ import { Ledger } from '@/ui/Ledger'
 import type { Column } from '@/ui/Ledger'
 import { PageHeader } from '@/ui/PageHeader'
 import { Segmented } from '@/ui/Segmented'
-import { ActiveStamp } from '@/ui/Stamp'
+import { ActiveChip } from '@/ui/Chip'
 import { useToast } from '@/ui/Toast'
 
 type StatusFilter = 'all' | 'active' | 'inactive'
@@ -75,7 +75,7 @@ export function AccountsPage() {
     { key: 'role', header: 'Role', render: (a) => ROLE_LABEL[a.role] },
     { key: 'contact', header: 'Contact', low: true, render: (a) => a.contactNumber },
     { key: 'created', header: 'Added', low: true, render: (a) => formatDate(a.createdAt) },
-    { key: 'status', header: 'Status', render: (a) => <ActiveStamp active={a.active} quiet /> },
+    { key: 'status', header: 'Status', render: (a) => <ActiveChip active={a.active} quiet /> },
     {
       key: 'actions',
       header: 'Actions',

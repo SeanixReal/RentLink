@@ -20,7 +20,7 @@ import type { Column } from '@/ui/Ledger'
 import { Money } from '@/ui/Money'
 import { PageHeader } from '@/ui/PageHeader'
 import { Segmented } from '@/ui/Segmented'
-import { ActiveStamp } from '@/ui/Stamp'
+import { ActiveChip } from '@/ui/Chip'
 import { TabPanel, Tabs } from '@/ui/Tabs'
 import { useFocusFirstInvalid } from '@/ui/hooks'
 import { useToast } from '@/ui/Toast'
@@ -163,7 +163,7 @@ function TenantsTab() {
     {
       key: 'status',
       header: 'Status',
-      render: (t) => <ActiveStamp active={t.agreement.active} inactiveLabel="Ended" quiet />,
+      render: (t) => <ActiveChip active={t.agreement.active} inactiveLabel="Ended" quiet />,
     },
     {
       key: 'actions',
@@ -338,7 +338,7 @@ function UnitsTab({ goProperties }: { goProperties: () => void }) {
         return a ? ix.account(a.tenantId)?.name : <span className="muted">Vacant</span>
       },
     },
-    { key: 'status', header: 'Status', render: (u) => <ActiveStamp active={u.active} quiet /> },
+    { key: 'status', header: 'Status', render: (u) => <ActiveChip active={u.active} quiet /> },
     {
       key: 'actions',
       header: 'Actions',
@@ -434,9 +434,9 @@ function UnitForm({ unit, onDone }: { unit?: Unit; onDone: () => void }) {
   }
 
   return (
-    <form ref={formRef} className="sheet form-sheet" onSubmit={onSubmit} noValidate aria-label={unit ? 'Edit unit' : 'Add unit'}>
+    <form ref={formRef} className="pane form-sheet" onSubmit={onSubmit} noValidate aria-label={unit ? 'Edit unit' : 'Add unit'}>
       <div className="form-section">
-        <h2 className="stub__title">{unit ? `Edit ${unit.label}` : 'Add a unit'}</h2>
+        <h2 className="pane__title">{unit ? `Edit ${unit.label}` : 'Add a unit'}</h2>
         {formError ? <Banner tone="error">{formError}</Banner> : null}
         <div className="form-grid">
           <SelectField
@@ -556,9 +556,9 @@ function PropertyForm({ onDone }: { onDone: () => void }) {
   }
 
   return (
-    <form ref={formRef} className="sheet form-sheet" onSubmit={onSubmit} noValidate aria-label="Add property">
+    <form ref={formRef} className="pane form-sheet" onSubmit={onSubmit} noValidate aria-label="Add property">
       <div className="form-section">
-        <h2 className="stub__title">Add a property</h2>
+        <h2 className="pane__title">Add a property</h2>
         {formError ? <Banner tone="error">{formError}</Banner> : null}
         <div className="form-grid">
           <TextField label="Property name" placeholder="Sampaguita Apartments" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />

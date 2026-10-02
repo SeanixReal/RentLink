@@ -46,7 +46,7 @@ export function AssignControl({ request }: { request: MaintenanceRequest }) {
   return (
     <form className="ticket__section" onSubmit={onSubmit} noValidate aria-label="Assign maintenance staff">
       <div>
-        <h3 className="stub__title">{current ? 'Reassign' : 'Assign to maintenance staff'}</h3>
+        <h3 className="pane__title">{current ? 'Reassign' : 'Assign to maintenance staff'}</h3>
         <p className="muted">
           {current
             ? `Currently assigned to ${current.name}. Reassigning removes their access to this request.`
@@ -109,7 +109,7 @@ export function StatusControl({ request, role }: { request: MaintenanceRequest; 
   return (
     <form className="ticket__section" onSubmit={onSubmit} noValidate aria-label="Update status">
       <div>
-        <h3 className="stub__title">Update status</h3>
+        <h3 className="pane__title">Update status</h3>
         <p className="muted">The tenant sees every update, who made it and when.</p>
       </div>
       <Segmented<RequestStatus>
@@ -162,7 +162,7 @@ export function RepairNoteControl({ request }: { request: MaintenanceRequest }) 
   return (
     <form className="ticket__section" onSubmit={onSubmit} noValidate aria-label="Add a repair note">
       <div>
-        <h3 className="stub__title">Repair note</h3>
+        <h3 className="pane__title">Repair note</h3>
         <p className="muted">Record what you checked, replaced or are waiting for.</p>
       </div>
       <TextAreaField

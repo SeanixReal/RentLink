@@ -4,29 +4,28 @@ import { NavLink, Outlet, useLocation, useNavigate } from 'react-router'
 import { ROLE_LABEL } from '@/domain/types'
 import type { Account } from '@/domain/types'
 import { useApp } from '@/store/AppStore'
+import { Avatar } from '@/ui/Avatar'
+import { Button } from '@/ui/Button'
 import { ConfirmDialog } from '@/ui/ConfirmDialog'
 import { Logo } from '@/ui/Logo'
+import { ThemeToggle } from '@/ui/ThemeToggle'
 import { useToast } from '@/ui/Toast'
+import { useThumb } from '@/ui/useThumb'
 import { NAV, HOME, useNavBadges } from './nav'
 import type { NavBadge, NavItem } from './nav'
 
-function initials(name: string): string {
-  const parts = name.trim().split(/\s+/)
-  return ((parts[0]?.[0] ?? '') + (parts.length > 1 ? parts[parts.length - 1][0] : '')).toUpperCase()
-}
-
-function PropertySwitcher({ id, className, tone = 'dark' }: { id: string; className?: string; tone?: 'dark' | 'light' }) {
+function PropertySwitcher({ id, className }: { id: string; className?: string }) {
   const { db, me, selectedPropertyId, setSelectedPropertyId } = useApp()
   const mine = db.properties.filter((p) => p.landlordId === me?.id)
   const value = mine.some((p) => p.id === selectedPropertyId) ? selectedPropertyId : 'all'
   return (
     <div className={className}>
-      <label className={tone === 'dark' ? 'scope__label sr-only' : 'field__label'} htmlFor={id}>
+      <label className="field__label" htmlFor={id}>
         Property
       </label>
       <select
         id={id}
-        className={tone === 'dark' ? 'select select--dark' : 'select'}
+        className="select"
         value={value}
         onChange={(e) => setSelectedPropertyId(e.target.value)}
         disabled={mine.length === 0}
@@ -69,10 +68,20 @@ export function AppShell() {
   const toast = useToast()
   const badges = useNavBadges()
   const sheetRef = useRef<HTMLDialogElement>(null)
+  const navRef = useThumb<HTMLElement>()
+  const tabsRef = useThumb<HTMLElement>()
   const [confirmReset, setConfirmReset] = useState(false)
   const items = NAV[user.role]
   const tabs = items.filter((i) => i.primary)
   const overflow = items.filter((i) => !i.primary)
+
+  // Each role gets its own hue in the colour field behind the glass.
+  useEffect(() => {
+    document.documentElement.dataset.role = user.role
+    return () => {
+      delete document.documentElement.dataset.role
+    }
+  }, [user.role])
 
   // Move focus to the page content after navigating, like a new page load.
   const firstRender = useRef(true)
@@ -106,15 +115,13 @@ export function AppShell() {
     toast.push({ title: 'Demo data reset', body: 'Sample records are back to how they started.' })
   }
 
-  function railLink(item: NavItem) {
+  function sidebarLink(item: NavItem) {
     const Icon = item.icon
     return (
-      <NavLink key={item.to} to={item.to} end={item.end} className="rail__link">
-        <span className="rail__mark">
-          <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
-          <span>{item.label}</span>
-        </span>
-        <BadgeMark badge={badges[item.to]} className={`rail__badge${badges[item.to]?.alert ? ' rail__badge--alert' : ''}`} />
+      <NavLink key={item.to} to={item.to} end={item.end} className="sidebar__link">
+        <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
+        <span>{item.label}</span>
+        <BadgeMark badge={badges[item.to]} className={`badge${badges[item.to]?.alert ? ' badge--alert' : ''}`} />
       </NavLink>
     )
   }
@@ -125,77 +132,72 @@ export function AppShell() {
         Skip to content
       </a>
 
-      <aside className="rail" aria-label="Main navigation">
-        <div className="rail__head">
-          <Logo tone="dark" to={HOME[user.role]} />
-          <p className="rail__role">{ROLE_LABEL[user.role]}</p>
-        </div>
-        {user.role === 'landlord' ? (
-          <div className="scope">
-            <span className="scope__label" aria-hidden="true">
-              Property
-            </span>
-            <PropertySwitcher id="scope-rail" />
+      <aside className="sidebar float" aria-label="Sidebar">
+        <div className="sidebar__inner">
+          <div className="sidebar__head">
+            <Logo to={HOME[user.role]} />
+            <p className="sidebar__role">{ROLE_LABEL[user.role]}</p>
           </div>
-        ) : null}
-        <nav className="rail__nav">{items.map(railLink)}</nav>
-        <div className="rail__foot">
-          <p className="rail__proto">
-            <strong>Prototype</strong>
-            <br />
-            Sample data in your browser. No backend.
-          </p>
-          <div className="account">
-            <span className="avatar" aria-hidden="true">
-              {initials(user.name)}
-            </span>
-            <span className="account__text">
-              <span className="account__name">{user.name}</span>
-              <span className="account__sub">{user.email}</span>
-            </span>
-          </div>
-          <div className="rail__actions">
-            <button type="button" className="rail__btn" onClick={leave}>
-              <LogOut size={15} strokeWidth={2} aria-hidden="true" />
-              Sign out
-            </button>
-            <button type="button" className="rail__btn" onClick={() => setConfirmReset(true)}>
-              <RotateCcw size={15} strokeWidth={2} aria-hidden="true" />
-              Reset demo
-            </button>
+          {user.role === 'landlord' ? <PropertySwitcher id="scope-sidebar" className="field" /> : null}
+          <nav ref={navRef} className="sidebar__nav" aria-label="Main navigation">
+            <span className="thumb" aria-hidden="true" />
+            {items.map(sidebarLink)}
+          </nav>
+          <div className="sidebar__foot">
+            <p className="sidebar__proto">
+              <strong>Prototype</strong>
+              <br />
+              Sample data in your browser. No backend.
+            </p>
+            <div className="account">
+              <Avatar name={user.name} />
+              <span className="account__text">
+                <span className="account__name">{user.name}</span>
+                <span className="account__sub">{user.email}</span>
+              </span>
+            </div>
+            <div className="theme-row">
+              Appearance
+              <ThemeToggle />
+            </div>
+            <div className="sidebar__actions">
+              <Button size="sm" icon={<LogOut size={15} strokeWidth={2} aria-hidden="true" />} onClick={leave}>
+                Sign out
+              </Button>
+              <Button size="sm" icon={<RotateCcw size={15} strokeWidth={2} aria-hidden="true" />} onClick={() => setConfirmReset(true)}>
+                Reset demo
+              </Button>
+            </div>
           </div>
         </div>
       </aside>
 
       <div className="shell__body">
-        <header className="topbar">
-          <Logo tone="dark" to={HOME[user.role]} />
+        <header className="topbar float">
+          <Logo to={HOME[user.role]} />
           <span className="topbar__spacer" />
           <button type="button" className="topbar__account" onClick={openSheet} aria-label="Menu and account">
-            <span className="avatar" aria-hidden="true">
-              {initials(user.name)}
-            </span>
+            <Avatar name={user.name} />
           </button>
         </header>
 
         <main id="main" className="main" tabIndex={-1}>
           {user.role === 'landlord' && SCOPED_ROUTES.includes(location.pathname) ? (
-            <PropertySwitcher id="scope-inline" className="scope-inline" tone="light" />
+            <PropertySwitcher id="scope-inline" className="scope-inline" />
           ) : null}
-          <div className="page">
+          <div className="page" key={location.pathname}>
             <Outlet />
           </div>
         </main>
       </div>
 
-      <nav className="tabbar" aria-label="Main navigation">
+      <nav ref={tabsRef} className="tabbar float" aria-label="Main navigation">
+        <span className="thumb" aria-hidden="true" />
         {tabs.map((item) => {
           const Icon = item.icon
           return (
             <NavLink key={item.to} to={item.to} end={item.end} className="tabbar__item">
-              <span className="tabbar__icon">
-                <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-              </span>
+              <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
               <span>{item.short}</span>
               <BadgeMark
                 badge={badges[item.to]}
@@ -206,9 +208,7 @@ export function AppShell() {
         })}
         {overflow.length > 0 ? (
           <button type="button" className="tabbar__item" onClick={openSheet}>
-            <span className="tabbar__icon">
-              <Menu size={20} strokeWidth={1.9} aria-hidden="true" />
-            </span>
+            <Menu size={20} strokeWidth={1.9} aria-hidden="true" />
             <span>More</span>
           </button>
         ) : null}
@@ -222,23 +222,18 @@ export function AppShell() {
           if (e.target === sheetRef.current) closeSheet()
         }}
       >
+        <span className="menu-sheet__grab" aria-hidden="true" />
         <div className="menu-sheet__head">
           <div className="account">
-            <span className="avatar" aria-hidden="true">
-              {initials(user.name)}
-            </span>
+            <Avatar name={user.name} />
             <span className="account__text">
-              <span className="account__name" style={{ color: 'var(--ink)' }}>
-                {user.name}
-              </span>
-              <span className="account__sub" style={{ color: 'var(--ink-soft)' }}>
-                {ROLE_LABEL[user.role]}
-              </span>
+              <span className="account__name">{user.name}</span>
+              <span className="account__sub">{ROLE_LABEL[user.role]}</span>
             </span>
           </div>
-          <button type="button" className="btn btn--sm" onClick={closeSheet} aria-label="Close menu">
+          <Button size="sm" onClick={closeSheet} aria-label="Close menu">
             <X size={16} aria-hidden="true" />
-          </button>
+          </Button>
         </div>
         {overflow.length > 0 ? (
           <nav className="menu-sheet__links" aria-label="More pages">
@@ -246,7 +241,7 @@ export function AppShell() {
               const Icon = item.icon
               return (
                 <NavLink key={item.to} to={item.to} className="menu-sheet__link" onClick={closeSheet}>
-                  <Icon size={18} strokeWidth={1.75} aria-hidden="true" />
+                  <Icon size={18} strokeWidth={1.9} aria-hidden="true" />
                   {item.label}
                 </NavLink>
               )
@@ -254,17 +249,19 @@ export function AppShell() {
           </nav>
         ) : null}
         <div className="menu-sheet__foot">
+          <div className="theme-row">
+            Appearance
+            <ThemeToggle />
+          </div>
           <p className="muted" style={{ fontSize: 'var(--fs-meta)' }}>
             Prototype: sample data in your browser, no backend.
           </p>
-          <button type="button" className="btn btn--block" onClick={() => setConfirmReset(true)}>
-            <RotateCcw size={16} aria-hidden="true" />
+          <Button block icon={<RotateCcw size={16} aria-hidden="true" />} onClick={() => setConfirmReset(true)}>
             Reset demo data
-          </button>
-          <button type="button" className="btn btn--primary btn--block" onClick={leave}>
-            <LogOut size={16} aria-hidden="true" />
+          </Button>
+          <Button variant="primary" block icon={<LogOut size={16} aria-hidden="true" />} onClick={leave}>
             Sign out
-          </button>
+          </Button>
         </div>
       </dialog>
 

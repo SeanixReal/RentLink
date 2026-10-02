@@ -1,0 +1,204 @@
+/* ---------- The colour field: what the glass sits on ---------- */
+html {
+  background: var(--field);
+}
+
+/* Smooth and static on purpose: the glass reads as glass because the colour moves under it
+   as you scroll, and a smooth field means the content panes need no blur (cheap on phones). */
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(70vmax 60vmax at 6% -8%, var(--wp-a), transparent 62%),
+    radial-gradient(60vmax 52vmax at 104% 2%, var(--wp-b), transparent 60%),
+    radial-gradient(64vmax 56vmax at 98% 106%, var(--wp-c), transparent 62%),
+    radial-gradient(58vmax 50vmax at -6% 102%, var(--wp-d), transparent 62%), var(--field);
+}
+
+/* ---------- The glass surface ---------- */
+/* Panes, floating bars and overlays share one recipe: a translucent fill, a soft sheen from the top,
+   and a 1px rim that catches light at opposite corners. Glass is never nested in glass: inside a
+   pane there are hairlines and inset fills, not more panes. */
+.pane,
+.float,
+.rows,
+.ledger-wrap,
+.toast,
+.empty,
+.dialog,
+.menu-sheet {
+  isolation: isolate;
+  background: var(--glass);
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    var(--shadow-pane);
+}
+
+.pane,
+.rows,
+.ledger-wrap,
+.toast,
+.empty {
+  position: relative;
+}
+
+/* Floating layers also glow faintly along their inner edge, the way glass catches light where it bends */
+.float,
+.dialog,
+.menu-sheet,
+.toast {
+  box-shadow:
+    0 0 0 1px var(--hairline),
+    inset 0 0 14px -2px var(--edge-glow),
+    var(--shadow-float);
+}
+
+.float,
+.dialog,
+.menu-sheet,
+.toast {
+  -webkit-backdrop-filter: blur(26px) saturate(1.7);
+  backdrop-filter: blur(26px) saturate(1.7);
+}
+
+.dialog,
+.menu-sheet {
+  background: var(--glass-thick);
+}
+
+:is(.pane, .float, .rows, .ledger-wrap, .toast, .empty, .dialog, .menu-sheet)::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: inherit;
+  background: linear-gradient(180deg, var(--sheen), transparent 42%);
+  pointer-events: none;
+}
+
+:is(.pane, .float, .rows, .ledger-wrap, .toast, .empty, .dialog, .menu-sheet)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(140deg, var(--rim-1) 0%, var(--rim-2) 26%, var(--rim-3) 62%, var(--rim-4) 100%);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* ---------- The sliding highlighter ---------- */
+/* One element behind the active item of a nav, tab bar, segmented control or tab list. useThumb()
+   measures the active child into these variables; the move is the signature motion of the interface. */
+.thumb {
+  position: absolute;
+  z-index: 0;
+  left: 0;
+  top: 0;
+  width: var(--thumb-w, 0px);
+  height: var(--thumb-h, 0px);
+  transform: translate3d(var(--thumb-x, 0px), var(--thumb-y, 0px), 0);
+  opacity: var(--thumb-o, 0);
+  border-radius: var(--thumb-r, var(--r-pill));
+  background: linear-gradient(180deg, var(--hi) 0%, var(--hi-2) 100%);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.65),
+    inset 0 -1px 0 rgb(120 90 0 / 0.18),
+    0 0 0 1px rgb(120 90 0 / 0.16),
+    0 6px 14px -6px rgb(150 110 0 / 0.55);
+  pointer-events: none;
+}
+
+[data-thumb-anim] > .thumb {
+  transition:
+    transform var(--dur) var(--ease),
+    width var(--dur) var(--ease),
+    height var(--dur) var(--ease),
+    opacity var(--dur-fast) linear;
+}
+
+/* ---------- No backdrop-filter: the glass turns to frosted solid ---------- */
+@supports not ((-webkit-backdrop-filter: blur(1px)) or (backdrop-filter: blur(1px))) {
+  .float,
+  .dialog,
+  .menu-sheet,
+  .toast {
+    background: var(--glass-solid);
+  }
+}
+
+/* ---------- The system asks for less transparency or more contrast ---------- */
+@media (prefers-reduced-transparency: reduce) {
+  :root {
+    --glass: var(--glass-solid);
+    --glass-thick: var(--glass-solid);
+    --glass-thin: light-dark(#eceff7, #1d2542);
+    --glass-hover: light-dark(#ffffff, #262f52);
+    --glass-well: light-dark(#eceff7, #19203b);
+    --field-fill: light-dark(#ffffff, #10152a);
+  }
+
+  .float,
+  .dialog,
+  .menu-sheet,
+  .toast {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --glass: var(--glass-solid);
+    --glass-thick: var(--glass-solid);
+    --hairline: light-dark(rgb(20 26 43 / 0.5), rgb(255 255 255 / 0.55));
+    --line: light-dark(rgb(20 26 43 / 0.4), rgb(255 255 255 / 0.4));
+    --line-strong: light-dark(rgb(20 26 43 / 0.6), rgb(255 255 255 / 0.6));
+    --ink-3: var(--ink-2);
+  }
+
+  .float,
+  .dialog,
+  .menu-sheet,
+  .toast {
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .pane,
+  .float,
+  .rows,
+  .ledger-wrap,
+  .toast,
+  .empty,
+  .dialog,
+  .menu-sheet {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+
+  :is(.pane, .float, .rows, .ledger-wrap, .toast, .empty, .dialog, .menu-sheet)::before,
+  :is(.pane, .float, .rows, .ledger-wrap, .toast, .empty, .dialog, .menu-sheet)::after {
+    display: none;
+  }
+
+  .thumb {
+    background: Highlight;
+    box-shadow: none;
+  }
+}

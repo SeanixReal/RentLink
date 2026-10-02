@@ -1,6 +1,7 @@
 import { useRef } from 'react'
 import type { KeyboardEvent, ReactNode } from 'react'
 import { cx } from './cx'
+import { useThumb } from './useThumb'
 
 export interface TabItem {
   id: string
@@ -17,9 +18,10 @@ interface TabsProps {
   idPrefix: string
 }
 
-/** Page-section tabs with arrow-key navigation. Pair with <TabPanel>. */
+/** Page-section tabs with arrow-key navigation, on the same glass track as the segmented control. Pair with <TabPanel>. */
 export function Tabs({ tabs, value, onChange, label, idPrefix }: TabsProps) {
   const refs = useRef<Array<HTMLButtonElement | null>>([])
+  const track = useThumb<HTMLDivElement>()
 
   function onKeyDown(e: KeyboardEvent, index: number) {
     let next = index
@@ -34,7 +36,8 @@ export function Tabs({ tabs, value, onChange, label, idPrefix }: TabsProps) {
   }
 
   return (
-    <div className="tabs" role="tablist" aria-label={label}>
+    <div ref={track} className="seg tabs" role="tablist" aria-label={label}>
+      <span className="thumb" aria-hidden="true" />
       {tabs.map((t, i) => (
         <button
           key={t.id}
@@ -47,12 +50,12 @@ export function Tabs({ tabs, value, onChange, label, idPrefix }: TabsProps) {
           aria-controls={`${idPrefix}-panel-${t.id}`}
           aria-selected={value === t.id}
           tabIndex={value === t.id ? 0 : -1}
-          className="tabs__tab"
+          className="seg__btn"
           onClick={() => onChange(t.id)}
           onKeyDown={(e) => onKeyDown(e, i)}
         >
           {t.label}
-          {t.count !== undefined ? <span className="seg__count"> {t.count}</span> : null}
+          {t.count !== undefined ? <span className="seg__count">{t.count}</span> : null}
         </button>
       ))}
     </div>

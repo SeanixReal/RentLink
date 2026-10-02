@@ -11,7 +11,7 @@ import { useApp } from '@/store/AppStore'
 import { useTenantScope } from '@/store/scopes'
 import { Banner } from '@/ui/Banner'
 import { ButtonLink } from '@/ui/Button'
-import { Leader } from '@/ui/Document'
+import { Line } from '@/ui/Pane'
 import { EmptyState } from '@/ui/EmptyState'
 import { Ledger } from '@/ui/Ledger'
 import type { Column } from '@/ui/Ledger'
@@ -19,55 +19,55 @@ import { Money } from '@/ui/Money'
 import { PageHeader } from '@/ui/PageHeader'
 import { Segmented } from '@/ui/Segmented'
 import { Serial } from '@/ui/Serial'
-import { BillStamp } from '@/ui/Stamp'
+import { BillChip } from '@/ui/Chip'
 import { Statement } from './Statement'
 
-/** The tenant's stub on an open bill: how to pay, with no payment button. RentLink never moves money. */
-export function HowToPayStub({ landlord }: { landlord?: Account }) {
+/** The tenant's well on an open bill: how to pay, with no payment button. RentLink never moves money. */
+export function HowToPayWell({ landlord }: { landlord?: Account }) {
   return (
-    <section className="stub" aria-label="How to pay">
-      <h2 className="stub__title">How to pay</h2>
+    <section className="well" aria-label="How to pay">
+      <h2 className="pane__title">How to pay</h2>
       <p>
         RentLink doesn’t take payments. Pay your landlord directly, for example by cash, GCash or bank transfer. When they
         confirm it, this bill turns Paid and your receipt appears here.
       </p>
       <p className="muted">Keep your payment reference number in case anything needs checking.</p>
       {landlord ? (
-        <div className="leaders">
-          <Leader label="Your landlord">{landlord.name}</Leader>
-          <Leader label="Contact">
+        <div className="lines">
+          <Line label="Your landlord">{landlord.name}</Line>
+          <Line label="Contact">
             <a href={`tel:${landlord.contactNumber.replace(/[^\d+]/g, '')}`} className="inline-link">
               <Phone size={14} aria-hidden="true" /> {landlord.contactNumber}
             </a>
-          </Leader>
+          </Line>
         </div>
       ) : null}
     </section>
   )
 }
 
-/** The tenant's stub on a paid bill: the confirmed payment and its receipt. */
-export function PaidStub({ payment }: { payment: Payment }) {
+/** The tenant's well on a paid bill: the confirmed payment and its receipt. */
+export function PaidWell({ payment }: { payment: Payment }) {
   const { ix } = useApp()
   return (
-    <section className="stub" aria-label="Payment confirmed">
-      <h2 className="stub__title">Payment confirmed</h2>
-      <div className="leaders">
-        <Leader label="Receipt number">
+    <section className="well" aria-label="Payment confirmed">
+      <h2 className="pane__title">Payment confirmed</h2>
+      <div className="lines">
+        <Line label="Receipt number">
           <Serial>{payment.receiptNo}</Serial>
-        </Leader>
-        <Leader label="Date paid">{formatDate(payment.datePaid)}</Leader>
-        <Leader label="Amount received">{formatPeso(payment.amount)}</Leader>
-        <Leader label="Method">{payment.method}</Leader>
+        </Line>
+        <Line label="Date paid">{formatDate(payment.datePaid)}</Line>
+        <Line label="Amount received">{formatPeso(payment.amount)}</Line>
+        <Line label="Method">{payment.method}</Line>
         {payment.reference ? (
-          <Leader label="Reference">
+          <Line label="Reference">
             <span className="mono">{payment.reference}</span>
-          </Leader>
+          </Line>
         ) : null}
-        <Leader label="Confirmed by">
+        <Line label="Confirmed by">
           {ix.account(payment.confirmedBy)?.name}
-          <span className="leader__sub">{formatDateTime(payment.confirmedAt)}</span>
-        </Leader>
+          <span className="line__sub">{formatDateTime(payment.confirmedAt)}</span>
+        </Line>
       </div>
       <div>
         <ButtonLink to={`/tenant/receipts/${payment.id}`} variant="primary" icon={<Receipt size={16} aria-hidden="true" />}>
@@ -123,7 +123,7 @@ export function TenantBillsPage() {
       ),
     },
     { key: 'amount', header: 'Amount', numeric: true, render: (b) => <Money value={b.amountDue} /> },
-    { key: 'status', header: 'Status', render: (b) => <BillStamp status={billStatus(b, today) as BillStatus} quiet /> },
+    { key: 'status', header: 'Status', render: (b) => <BillChip status={billStatus(b, today) as BillStatus} quiet /> },
     {
       key: 'open',
       header: 'Open',
@@ -201,8 +201,7 @@ export function TenantBillPage() {
         unit={unit}
         property={property}
         payment={payment}
-        tearLabel={payment ? 'Stub detached' : 'How to pay'}
-        stub={payment ? <PaidStub payment={payment} /> : <HowToPayStub landlord={scope.landlord} />}
+        well={payment ? <PaidWell payment={payment} /> : <HowToPayWell landlord={scope.landlord} />}
       />
     </>
   )

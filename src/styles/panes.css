@@ -1,0 +1,565 @@
+/* ---------- Panes: the glass cards that hold records ---------- */
+.pane {
+  border-radius: var(--r-lg);
+}
+
+.pane__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px var(--s-4);
+  padding: 18px var(--s-5) 0;
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.pane__head-text {
+  flex: 1 1 auto;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+/* Serial numbers (BL-, RC-, MR-): monospaced, never broken across lines */
+.serial {
+  flex: none;
+  padding: 2px 10px;
+  border-radius: var(--r-pill);
+  background: var(--glass-thin);
+  box-shadow: inset 0 0 0 1px var(--line-strong);
+  color: var(--ink);
+  font-family: var(--font-mono);
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0;
+  white-space: nowrap;
+}
+
+.pane__body {
+  padding: var(--s-5);
+}
+
+.pane__body > * + * {
+  margin-top: var(--s-4);
+}
+
+.pane__title {
+  font-size: var(--fs-head);
+  font-weight: 650;
+  letter-spacing: -0.012em;
+}
+
+.section-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s-1) var(--s-4);
+  margin-bottom: var(--s-3);
+  padding: 0 var(--s-1);
+}
+
+.section-head h2 {
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.016em;
+}
+
+.section-head a {
+  font-size: var(--fs-ui);
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.section-head a:hover {
+  text-decoration: underline;
+}
+
+/* ---------- Facts: inset tiles with a label above a value ---------- */
+.facts {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--s-3);
+  padding: 0 var(--s-5) var(--s-5);
+}
+
+.fact {
+  flex: 1 1 190px;
+  min-width: 0;
+  padding: 14px 16px;
+  border-radius: var(--r-md);
+  background: var(--glass-well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.fact__label {
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink-3);
+}
+
+.fact__value {
+  margin-top: 2px;
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.fact__sub {
+  margin-top: 1px;
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+.fact--wide {
+  flex-basis: 100%;
+}
+
+/* ---------- Well: the recessed region of a pane that holds its actions ---------- */
+.well {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--glass-well);
+}
+
+.well--torn {
+  animation: well-in 360ms var(--ease) both;
+}
+
+@keyframes well-in {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+
+/* The action region leaving the pane when a payment is confirmed */
+.well--leaving {
+  animation: well-out 260ms var(--ease) both;
+}
+
+@keyframes well-out {
+  to {
+    opacity: 0;
+    transform: translateY(14px) scale(0.985);
+  }
+}
+
+.well__ref {
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+/* ---------- Statement (a bill) ---------- */
+.statement-wrap {
+  position: relative;
+  padding-bottom: calc(var(--layers, 0) * 10px);
+}
+
+/* Other open bills lie under the top one, each a little narrower and lower: a stack of glass */
+.statement-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  transform-origin: top center;
+  transform: translateY(calc(var(--k) * 10px)) scale(calc(1 - var(--k) * 0.035));
+  opacity: calc(1 - var(--k) * 0.2);
+  pointer-events: none;
+}
+
+.statement {
+  container: statement / inline-size;
+  z-index: 1;
+  background: var(--glass-thick);
+  -webkit-backdrop-filter: blur(22px) saturate(1.6);
+  backdrop-filter: blur(22px) saturate(1.6);
+}
+
+.statement__top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5) 0;
+}
+
+.statement__who {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+}
+
+.statement__name {
+  font-size: var(--fs-h2);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+}
+
+.statement__amount {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-5);
+  padding: var(--s-5);
+}
+
+.statement__amount > div {
+  display: grid;
+  gap: 4px;
+  min-width: 0;
+}
+
+.statement--compact .statement__amount {
+  padding-top: var(--s-4);
+}
+
+.statement__due-line {
+  font-weight: 600;
+}
+
+.statement__state {
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- The seal: a green pane that sets when a payment is confirmed ---------- */
+.paid-seal {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: var(--s-2);
+  padding: 6px 16px 6px 7px;
+  border-radius: var(--r-pill);
+  background: linear-gradient(180deg, #13884b, #0b6a38);
+  box-shadow:
+    inset 0 1px 0 rgb(255 255 255 / 0.4),
+    inset 0 -1px 0 rgb(0 0 0 / 0.16),
+    0 0 0 1px rgb(11 106 56 / 0.6),
+    0 10px 18px -8px rgb(11 106 56 / 0.7);
+  color: #ffffff;
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  line-height: 1.1;
+  white-space: nowrap;
+}
+
+.paid-seal__check {
+  display: grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  border-radius: 50%;
+  background: #ffffff;
+  color: #0b6a38;
+}
+
+.paid-seal__text {
+  display: grid;
+  gap: 1px;
+}
+
+.paid-seal small {
+  display: block;
+  font-size: var(--fs-caption);
+  font-weight: 500;
+  letter-spacing: 0;
+  opacity: 0.95;
+}
+
+.paid-seal--land {
+  animation: seal-set 520ms var(--ease-snap) both;
+}
+
+.paid-seal--land::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  animation: seal-ring 700ms 120ms var(--ease) both;
+  pointer-events: none;
+}
+
+@keyframes seal-set {
+  0% {
+    opacity: 0;
+    transform: scale(1.4);
+    filter: blur(6px);
+  }
+
+  55% {
+    opacity: 1;
+    filter: blur(0);
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes seal-ring {
+  from {
+    box-shadow: 0 0 0 0 rgb(19 136 75 / 0.55);
+  }
+
+  to {
+    box-shadow: 0 0 0 18px rgb(19 136 75 / 0);
+  }
+}
+
+/* ---------- Receipt: a pass ---------- */
+.receipt-wrap {
+  display: grid;
+  justify-items: center;
+}
+
+.receipt {
+  container-type: inline-size;
+  width: min(100%, 460px);
+  border-radius: var(--r-xl);
+  background: var(--glass-thick);
+  overflow: hidden;
+}
+
+.receipt__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-3) var(--s-4);
+  padding: var(--s-5);
+  border-bottom: 1px solid var(--line);
+  background: linear-gradient(180deg, light-dark(rgb(255 225 77 / 0.34), rgb(255 225 77 / 0.1)), transparent);
+}
+
+/* The landlord's property is the letterhead: the landlord issues the receipt, RentLink only records it */
+.receipt__issuer {
+  display: grid;
+  gap: 2px;
+  min-width: 0;
+  flex: 1 1 190px;
+}
+
+.receipt__property {
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.016em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.receipt__address {
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+.receipt__title {
+  margin-top: var(--s-3);
+  font-size: var(--fs-meta);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* Which copy this is: the content is identical, only the label differs */
+.receipt__copy {
+  font-weight: 500;
+  color: var(--ink-2);
+}
+
+.receipt__no {
+  display: grid;
+  justify-items: end;
+  gap: 2px;
+  text-align: right;
+}
+
+.receipt__no-label {
+  font-size: var(--fs-caption);
+  font-weight: 600;
+  color: var(--ink-2);
+}
+
+.receipt__no-value {
+  padding: 3px 10px;
+  border-radius: var(--r-pill);
+  background: var(--hi-wash);
+  box-shadow: inset 0 0 0 1px light-dark(rgb(150 110 0 / 0.3), rgb(255 225 77 / 0.32));
+  color: var(--hi-text);
+  font-family: var(--font-mono);
+  font-size: var(--fs-ui);
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+.receipt__lines {
+  padding: var(--s-2) var(--s-5) 0;
+}
+
+.receipt__lines .line {
+  font-size: var(--fs-ui);
+}
+
+.receipt__lines .line__value {
+  max-width: 62%;
+}
+
+.receipt__total {
+  display: grid;
+  gap: 6px;
+  margin: var(--s-4) var(--s-5) 0;
+  padding: var(--s-4) var(--s-4);
+  border-radius: var(--r-md);
+  background: var(--glass-well);
+  box-shadow: inset 0 0 0 1px var(--line);
+}
+
+.receipt__words {
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+.receipt__total-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--s-2) var(--s-3);
+}
+
+@container (max-width: 419px) {
+  .receipt__no {
+    justify-items: start;
+    text-align: left;
+  }
+}
+
+.receipt__foot {
+  margin: var(--s-5);
+  padding-top: var(--s-4);
+  border-top: 1px solid var(--line);
+  font-size: var(--fs-meta);
+  color: var(--ink-2);
+}
+
+.receipt__foot-brand {
+  display: flex;
+  align-items: center;
+  gap: var(--s-2);
+  margin-bottom: var(--s-2);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+/* ---------- Ticket (maintenance request) ---------- */
+.ticket__head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--s-4);
+  padding: var(--s-4) var(--s-5) var(--s-2);
+}
+
+.ticket__title {
+  font-size: var(--fs-h2);
+  font-weight: 650;
+  letter-spacing: -0.022em;
+  line-height: 1.2;
+  overflow-wrap: anywhere;
+}
+
+.ticket__desc {
+  max-width: 68ch;
+  padding: 0 var(--s-5) var(--s-5);
+  white-space: pre-line;
+}
+
+.ticket__controls {
+  display: grid;
+  border-top: 1px solid var(--line);
+  border-radius: 0 0 var(--r-lg) var(--r-lg);
+  background: var(--glass-well);
+}
+
+.ticket__section {
+  display: grid;
+  gap: var(--s-4);
+  padding: var(--s-5);
+}
+
+.ticket__section + .ticket__section {
+  border-top: 1px solid var(--line);
+}
+
+/* ---------- Notice (announcement) ---------- */
+.notice__body {
+  display: grid;
+  gap: var(--s-2);
+  padding: var(--s-4) var(--s-5) var(--s-5);
+}
+
+.notice__title {
+  font-size: var(--fs-title);
+  font-weight: 650;
+  letter-spacing: -0.016em;
+  overflow-wrap: anywhere;
+}
+
+.notice__text {
+  max-width: 68ch;
+  white-space: pre-line;
+}
+
+.notice__posted {
+  margin-top: var(--s-2);
+  font-size: var(--fs-meta);
+}
+
+.notice__head-meta {
+  font-weight: 500;
+}
+
+@media (max-width: 639px) {
+  .pane__head {
+    padding: var(--s-4) var(--s-4) 0;
+  }
+
+  .facts {
+    padding: 0 var(--s-4) var(--s-4);
+  }
+
+  .well,
+  .ticket__section {
+    padding: var(--s-4);
+  }
+
+  .statement__top {
+    padding: var(--s-3) var(--s-4) 0;
+  }
+
+  .statement__amount {
+    padding: var(--s-4);
+  }
+
+  .ticket__head {
+    padding: var(--s-3) var(--s-4) var(--s-2);
+  }
+
+  .ticket__desc {
+    padding: 0 var(--s-4) var(--s-4);
+  }
+
+  .notice__body {
+    padding: var(--s-3) var(--s-4) var(--s-4);
+  }
+
+  .money--display {
+    font-size: 2.5rem;
+  }
+}

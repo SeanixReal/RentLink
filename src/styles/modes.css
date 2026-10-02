@@ -1,0 +1,62 @@
+/* Windows High Contrast and other forced-colour modes: the glass becomes outlines on the system canvas,
+   and the sliding highlighter becomes the system highlight. Loaded last so it wins. */
+@media (forced-colors: active) {
+  .btn,
+  .chip,
+  .seg,
+  .theme,
+  .back-link,
+  .serial,
+  .badge,
+  .fact,
+  .demo,
+  .choice,
+  .avatar,
+  .receipt__no-value,
+  .paid-seal,
+  .banner,
+  .log__note {
+    border: 1px solid CanvasText;
+    box-shadow: none;
+  }
+
+  .well,
+  .ticket__controls {
+    border-top: 1px solid CanvasText;
+    background: Canvas;
+  }
+
+  .statement-layer {
+    border: 1px solid GrayText;
+  }
+
+  .thumb {
+    forced-color-adjust: none;
+    background: Highlight;
+  }
+
+  .sidebar__nav[data-thumb='on'] .sidebar__link[aria-current='page'],
+  .tabbar[data-thumb='on'] .tabbar__item[aria-current='page'],
+  .seg[data-thumb='on'] .seg__btn[aria-pressed='true'],
+  .seg[data-thumb='on'] .seg__btn[aria-selected='true'],
+  .seg[data-thumb='on'] .seg__btn[data-selected='true'],
+  .theme[data-thumb='on'] .theme__btn[aria-pressed='true'] {
+    forced-color-adjust: none;
+    color: HighlightText;
+  }
+
+  .seg[data-thumb='on'] .seg__btn[aria-pressed='true'] .seg__count,
+  .seg[data-thumb='on'] .seg__btn[aria-selected='true'] .seg__count {
+    color: HighlightText;
+  }
+
+  .mark {
+    border: 1px solid CanvasText;
+    background: Canvas;
+    box-shadow: none;
+  }
+
+  .log__tick {
+    border: 1px solid CanvasText;
+  }
+}

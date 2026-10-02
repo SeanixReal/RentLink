@@ -1,4 +1,5 @@
 import { cx } from './cx'
+import { useThumb } from './useThumb'
 
 export interface SegmentOption<T extends string> {
   value: T
@@ -15,14 +16,12 @@ interface SegmentedProps<T extends string> {
   className?: string
 }
 
-/** A row of mutually exclusive filter buttons joined into one boxed control. */
+/** A row of mutually exclusive filter buttons on one glass track, with the highlighter sliding to the choice. */
 export function Segmented<T extends string>({ options, value, onChange, label, className }: SegmentedProps<T>) {
+  const ref = useThumb<HTMLDivElement>()
   return (
-    <div
-      role="group"
-      aria-label={label}
-      className={cx('seg', options.length === 3 && 'seg--3', className)}
-    >
+    <div ref={ref} role="group" aria-label={label} className={cx('seg', options.length === 3 && 'seg--3', className)}>
+      <span className="thumb" aria-hidden="true" />
       {options.map((o) => (
         <button
           key={o.value}

@@ -29,12 +29,13 @@ npm test           # business-rule tests for the SRS (BR-01 to BR-11, AC-07, ...
 npm run lint
 ```
 
-Needs Node 22.12 or newer (built and tested on Node 24). If styles ever look stale during `npm run dev` after
+Needs Node 22.12 or newer (built and tested on Node 24). The interface needs a current browser: the styles use `light-dark()`, container queries and
+`backdrop-filter` (Chrome and Edge 123+, Safari 17.5+, Firefox 120+). If styles ever look stale during `npm run dev` after
 rapid edits, restart the dev server.
 
 ## Demo accounts
 
-The sign-in screen has a **Prototype demo** stub on the right: pick a role and its details fill in.
+The sign-in screen has a **Prototype demo** panel on the right: pick a role and its details fill in.
 All demo accounts share one password, `demo1234` (defined in `src/domain/seed.ts`).
 
 | Role | Name | Email |
@@ -52,12 +53,16 @@ nine more tenants. **Reset demo data** (account menu or sign-in page) restores e
 Dates in the sample data are generated relative to today, so there is always a believable mix of Paid,
 Unpaid and Overdue bills.
 
+**Appearance:** the interface is Liquid Glass-style and follows your system's light or dark setting. Override it with
+the Appearance toggle (sidebar, the phone's More menu, or the top right of the sign-in page); the choice is
+remembered in your browser.
+
 ## A good demo path (about 3 minutes)
 
 1. **Landlord** → Dashboard (Summary of Account) → *Bills waiting for payment* → open an Unpaid bill.
-2. On the bill, fill the stub (method + reference) → **Confirm payment**. The stub tears off, the PAID stamp
-   lands, a numbered receipt exists → **Open receipt** → Print.
-3. Sign out → **Tenant** (Juan) → Dashboard shows the statement, the how-to-pay stub, receipts, requests.
+2. On the bill, fill in the confirmation form (method + reference) → **Confirm payment**. The form slips away,
+   the green seal sets, a numbered receipt exists → **Open receipt** → Print.
+3. Sign out → **Tenant** (Juan) → Dashboard shows the statement, how to pay, receipts, requests.
    **Report a concern** (three screens from the dashboard).
 4. **Landlord** → Maintenance → open the new request → **Assign** to staff.
 5. **Staff** → Assigned requests → update status, add a repair note, resolve it with a note.
@@ -77,7 +82,7 @@ Interface list from SRS section 6.1, plus the screens added by FR-11 to FR-13.
 | Add / edit tenant and rental agreement | `/landlord/rentals/tenants/…` | landlord | FR-02, SR-02, AC-02 |
 | Billing list | `/landlord/billing` | landlord | FR-03, FR-04, AC-07 |
 | Generate bill (with live statement preview) | `/landlord/billing/new` | landlord | FR-03, BR-04, AC-03 |
-| Bill: statement and payment stub | `/landlord/billing/:id` | landlord | FR-04, FR-05, BR-05, BR-06, AC-04 |
+| Bill: statement and payment confirmation | `/landlord/billing/:id` | landlord | FR-04, FR-05, BR-05, BR-06, AC-04 |
 | My bills, bill statement | `/tenant/bills` | tenant | SR-04, UR-04, AC-07 |
 | Payment history ("Report page") | `/landlord/payments` `/tenant/payments` | landlord, tenant | FR-05, UR-04, AC-04 |
 | Receipt (printable) | `…/receipts/:id` | landlord, tenant | FR-05, BR-06 |
@@ -109,10 +114,10 @@ src/
   store/       the mock "backend": React context holding the data, async actions, localStorage.
   features/    screens by feature: auth, dashboard, rentals, billing, payments, maintenance, announcements, admin.
   layout/      app shell, navigation, route guard, error pages.
-  ui/          the design system's components (buttons, fields, stamps, ledger, tabs, dialogs, toasts, ...).
-  styles/      design tokens and CSS (tokens, base, ui, shell, documents, pages, print).
+  ui/          the design system's components (buttons, fields, chips, panes, ledger, tabs, dialogs, toasts, ...).
+  styles/      design tokens and CSS (fonts, tokens, base, glass, ui, shell, panes, pages, print).
 PRODUCT.md     who it is for and what it must and must not do.
-DESIGN.md      the visual system ("The Tear-Off Statement").
+DESIGN.md      the visual system ("The Clear Record": Liquid Glass in RentLink's ink and highlighter).
 ```
 
 ## Connecting a real backend later
@@ -136,5 +141,6 @@ salted hashes (NFR-02).
 
 ## Fonts and licenses
 
-Atkinson Hyperlegible Next and Mono (SIL OFL 1.1, via `@fontsource-variable`). The peso sign comes from a tiny
-Work Sans subset (SIL OFL 1.1) in `src/assets/fonts/`, because Atkinson Hyperlegible has no ₱.
+Inter (SIL OFL 1.1, via `@fontsource-variable`, Latin subset only); Apple devices use San Francisco through the
+system font stack. The peso sign comes from a tiny Work Sans subset (SIL OFL 1.1) in `src/assets/fonts/`, because
+Inter's Latin subset has no ₱.

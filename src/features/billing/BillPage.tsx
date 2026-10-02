@@ -8,14 +8,14 @@ import { RecordNotAvailable } from '@/layout/ErrorPages'
 import { useApp } from '@/store/AppStore'
 import { Button } from '@/ui/Button'
 import { PageHeader } from '@/ui/PageHeader'
-import { ConfirmPaymentStub } from './ConfirmPaymentStub'
+import { ConfirmPayment } from './ConfirmPayment'
 import { Statement } from './Statement'
 
-/** Landlord's view of one bill: the statement, with its stub as the payment confirmation form. */
+/** Landlord's view of one bill: the statement, with the confirmation form in its well. */
 export function LandlordBillPage() {
   const { billId } = useParams()
   const { db, ix, me } = useApp()
-  const [landStamp, setLandStamp] = useState(false)
+  const [landSeal, setLandSeal] = useState(false)
   const bill = billId ? ix.bill(billId) : undefined
   const tenant = bill && ix.account(bill.tenantId)
   const unit = bill && ix.unit(bill.unitId)
@@ -46,9 +46,8 @@ export function LandlordBillPage() {
         unit={unit}
         property={property}
         payment={payment}
-        landStamp={landStamp}
-        tearLabel="Landlord’s stub"
-        stub={<ConfirmPaymentStub key={bill.id} bill={bill} payment={payment} onConfirmed={() => setLandStamp(true)} />}
+        landSeal={landSeal}
+        well={<ConfirmPayment key={bill.id} bill={bill} payment={payment} onConfirmed={() => setLandSeal(true)} />}
       />
     </>
   )

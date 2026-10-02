@@ -64,7 +64,9 @@ RentLink is a records-and-tracking system, not a payment processor. Money moves 
 
 ## Brand Commitments
 
-The name **RentLink** and the descriptor "Online Rental Property Management and Maintenance Tracking System". The user confirmed there is no existing logo, brand color, or Figma/wireframe design; the identity is open.
+The name **RentLink** and the descriptor "Online Rental Property Management and Maintenance Tracking System". The user confirmed there is no existing logo, brand color, or Figma/wireframe design; the identity was open, and the prototype set one.
+
+**Visual direction (user-pinned, 2026-10-02):** modern, in the style of Apple's Liquid Glass, replacing the first paper-statement look. The user also asked that a recognisable part of RentLink's identity carry through the change. Kept as brand commitments: the house-in-a-ticket-stub mark, the wordmark with "Link" on a yellow highlighter chip, the ink-navy and highlighter-yellow pair, and serial numbers (BL-, RC-, MR-) in a monospaced face. The system is documented in DESIGN.md.
 
 ## Evidence on Hand
 

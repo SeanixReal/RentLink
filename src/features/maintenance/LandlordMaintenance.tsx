@@ -18,7 +18,7 @@ import type { Column } from '@/ui/Ledger'
 import { PageHeader } from '@/ui/PageHeader'
 import { Segmented } from '@/ui/Segmented'
 import { Serial } from '@/ui/Serial'
-import { RequestStamp } from '@/ui/Stamp'
+import { RequestChip } from '@/ui/Chip'
 import { AssignControl, StatusControl } from './RequestControls'
 import { Ticket } from './Ticket'
 
@@ -91,7 +91,7 @@ export function LandlordMaintenancePage() {
       render: (r) =>
         r.assignedStaffId ? ix.account(r.assignedStaffId)?.name : isOpen(r) ? <span className="mark">Unassigned</span> : <span className="muted">None</span>,
     },
-    { key: 'status', header: 'Status', render: (r) => <RequestStamp status={r.status} quiet /> },
+    { key: 'status', header: 'Status', render: (r) => <RequestChip status={r.status} quiet /> },
     {
       key: 'act',
       header: 'Open',

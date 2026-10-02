@@ -13,7 +13,7 @@ import { Button, ButtonLink } from '@/ui/Button'
 import { ConfirmDialog } from '@/ui/ConfirmDialog'
 import { PasswordField, SelectField, TextField } from '@/ui/Field'
 import { PageHeader } from '@/ui/PageHeader'
-import { ActiveStamp } from '@/ui/Stamp'
+import { ActiveChip } from '@/ui/Chip'
 import { useFocusFirstInvalid } from '@/ui/hooks'
 import { useToast } from '@/ui/Toast'
 
@@ -92,10 +92,10 @@ export function AccountFormPage() {
         eyebrow="User account"
         title={target ? target.name : 'Add an account'}
         meta={target ? `Added ${formatDate(target.createdAt)}` : 'Create a sign-in for a landlord, tenant, maintenance staff member or administrator.'}
-        actions={target ? <ActiveStamp active={target.active} /> : undefined}
+        actions={target ? <ActiveChip active={target.active} /> : undefined}
       />
 
-      <form ref={formRef} className="sheet form-sheet form-sheet--narrow" onSubmit={onSubmit} noValidate aria-label="Account details">
+      <form ref={formRef} className="pane form-sheet form-sheet--narrow" onSubmit={onSubmit} noValidate aria-label="Account details">
         <div className="form-section">
           {formError ? <Banner tone="error">{formError}</Banner> : null}
           <TextField label="Full name" autoComplete="off" value={name} onChange={(e) => setName(e.target.value)} error={errors.name} />
@@ -147,7 +147,7 @@ export function AccountFormPage() {
 
         {target ? (
           <div className="form-section">
-            <h2 className="stub__title">Access</h2>
+            <h2 className="pane__title">Access</h2>
             <p className="muted">
               {target.active
                 ? 'This account can sign in. Deactivating blocks sign-in but keeps every record.'

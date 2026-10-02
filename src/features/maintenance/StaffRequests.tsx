@@ -13,7 +13,7 @@ import { EmptyState } from '@/ui/EmptyState'
 import { PageHeader } from '@/ui/PageHeader'
 import { Segmented } from '@/ui/Segmented'
 import { Serial } from '@/ui/Serial'
-import { RequestStamp } from '@/ui/Stamp'
+import { RequestChip } from '@/ui/Chip'
 import { RepairNoteControl, StatusControl } from './RequestControls'
 import { Ticket } from './Ticket'
 
@@ -71,7 +71,7 @@ export function StaffRequestsPage() {
                       </span>
                     </span>
                     <span className="row-link__aside">
-                      <RequestStamp status={r.status} quiet />
+                      <RequestChip status={r.status} quiet />
                     </span>
                   </Link>
                 </li>

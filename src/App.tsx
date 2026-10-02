@@ -23,7 +23,6 @@ import { NotFound, PageMissing } from '@/layout/ErrorPages'
 import { HOME } from '@/layout/nav'
 import { RequireRole } from '@/layout/RequireRole'
 import { AppProvider, useApp } from '@/store/AppStore'
-import { StampFilter } from '@/ui/Document'
 import { ToastProvider } from '@/ui/Toast'
 
 function HomeRedirect() {
@@ -36,7 +35,6 @@ export default function App() {
     <AppProvider>
       <ToastProvider>
         <BrowserRouter>
-          <StampFilter />
           <Routes>
             <Route path="/" element={<HomeRedirect />} />
             <Route path="/login" element={<LoginPage />} />

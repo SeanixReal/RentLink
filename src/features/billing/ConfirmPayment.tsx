@@ -8,7 +8,7 @@ import type { Bill, Payment, PaymentMethod } from '@/domain/types'
 import { useApp } from '@/store/AppStore'
 import { Banner } from '@/ui/Banner'
 import { Button, ButtonLink } from '@/ui/Button'
-import { Leader } from '@/ui/Document'
+import { Line } from '@/ui/Pane'
 import { MoneyField, TextField } from '@/ui/Field'
 import { RadioSegmented } from '@/ui/RadioSegmented'
 import { Serial } from '@/ui/Serial'
@@ -18,7 +18,7 @@ import { prefersReducedMotion, useFocusFirstInvalid } from '@/ui/hooks'
 
 type Phase = 'form' | 'leaving' | 'done'
 
-/** How long the stub takes to leave the statement before the receipt summary takes its place. */
+/** How long the well takes to leave the statement before the receipt summary takes its place. */
 const LEAVE_MS = 260
 
 interface Props {
@@ -29,11 +29,11 @@ interface Props {
 }
 
 /**
- * The landlord's stub. While the bill is open it is the confirmation form; confirming
- * is the one act that marks the bill Paid and creates the receipt. The stub then
- * leaves along the perforation and a receipt summary takes its place.
+ * The landlord's well. While the bill is open it is the confirmation form; confirming
+ * is the one act that marks the bill Paid and creates the receipt. The well then
+ * leaves the pane and a receipt summary takes its place.
  */
-export function ConfirmPaymentStub({ bill, payment, onConfirmed }: Props) {
+export function ConfirmPayment({ bill, payment, onConfirmed }: Props) {
   const { actions, ix } = useApp()
   const toast = useToast()
   const formRef = useRef<HTMLFormElement>(null)
@@ -57,7 +57,7 @@ export function ConfirmPaymentStub({ bill, payment, onConfirmed }: Props) {
     return () => window.clearTimeout(t)
   }, [phase])
 
-  // After the stub is replaced, put keyboard and screen-reader focus on its successor.
+  // After the form is replaced, put keyboard and screen-reader focus on its successor.
   useEffect(() => {
     if (phase === 'done' && fresh) doneHeadingRef.current?.focus()
   }, [phase, fresh])
@@ -94,26 +94,26 @@ export function ConfirmPaymentStub({ bill, payment, onConfirmed }: Props) {
   if (phase === 'done' && shown) {
     const confirmer = ix.account(shown.confirmedBy)?.name ?? 'Landlord'
     return (
-      <section className={cx('stub', fresh && 'stub--torn')} aria-label="Payment confirmed">
-        <h2 className="stub__title" ref={doneHeadingRef} tabIndex={-1}>
+      <section className={cx('well', fresh && 'well--torn')} aria-label="Payment confirmed">
+        <h2 className="pane__title" ref={doneHeadingRef} tabIndex={-1}>
           Payment confirmed
         </h2>
-        <div className="leaders">
-          <Leader label="Receipt number">
+        <div className="lines">
+          <Line label="Receipt number">
             <Serial>{shown.receiptNo}</Serial>
-          </Leader>
-          <Leader label="Date paid">{formatDate(shown.datePaid)}</Leader>
-          <Leader label="Amount received">{formatPeso(shown.amount)}</Leader>
-          <Leader label="Method">{shown.method}</Leader>
+          </Line>
+          <Line label="Date paid">{formatDate(shown.datePaid)}</Line>
+          <Line label="Amount received">{formatPeso(shown.amount)}</Line>
+          <Line label="Method">{shown.method}</Line>
           {shown.reference ? (
-            <Leader label="Reference">
+            <Line label="Reference">
               <span className="mono">{shown.reference}</span>
-            </Leader>
+            </Line>
           ) : null}
-          <Leader label="Confirmed by">
+          <Line label="Confirmed by">
             {confirmer}
-            <span className="leader__sub">{formatDateTime(shown.confirmedAt)}</span>
-          </Leader>
+            <span className="line__sub">{formatDateTime(shown.confirmedAt)}</span>
+          </Line>
         </div>
         <p className="muted">A confirmed payment is a permanent record and can’t be edited.</p>
         <div>
@@ -128,14 +128,14 @@ export function ConfirmPaymentStub({ bill, payment, onConfirmed }: Props) {
   return (
     <form
       ref={formRef}
-      className={cx('stub', phase === 'leaving' && 'stub--leaving')}
+      className={cx('well', phase === 'leaving' && 'well--leaving')}
       onSubmit={onSubmit}
       noValidate
       aria-label="Confirm payment"
     >
       <div>
-        <h2 className="stub__title">Confirm payment</h2>
-        <p className="stub__ref">
+        <h2 className="pane__title">Confirm payment</h2>
+        <p className="well__ref">
           <Serial>{bill.billNo}</Serial> · {formatPeso(bill.amountDue)} due {formatDate(bill.dueDate)}
         </p>
         <p className="muted">

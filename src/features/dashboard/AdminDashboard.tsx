@@ -9,7 +9,7 @@ import { ButtonLink } from '@/ui/Button'
 import { Ledger } from '@/ui/Ledger'
 import type { Column } from '@/ui/Ledger'
 import { PageHeader } from '@/ui/PageHeader'
-import { ActiveStamp } from '@/ui/Stamp'
+import { ActiveChip } from '@/ui/Chip'
 
 interface RoleRow {
   role: Role
@@ -97,7 +97,7 @@ export function AdminDashboard() {
                   </span>
                 </span>
                 <span className="row-link__aside">
-                  <ActiveStamp active={a.active} quiet />
+                  <ActiveChip active={a.active} quiet />
                 </span>
               </Link>
             </li>

@@ -15,7 +15,7 @@ import { EmptyState } from '@/ui/EmptyState'
 import { TextAreaField, TextField } from '@/ui/Field'
 import { PageHeader } from '@/ui/PageHeader'
 import { Serial } from '@/ui/Serial'
-import { RequestStamp } from '@/ui/Stamp'
+import { RequestChip } from '@/ui/Chip'
 import { useFocusFirstInvalid } from '@/ui/hooks'
 import { useToast } from '@/ui/Toast'
 import { Ticket } from './Ticket'
@@ -63,7 +63,7 @@ export function TenantMaintenancePage() {
                   {latestLine(r, name) ? <span className="row-link__sub">{latestLine(r, name)}</span> : null}
                 </span>
                 <span className="row-link__aside">
-                  <RequestStamp status={r.status} quiet />
+                  <RequestChip status={r.status} quiet />
                 </span>
               </Link>
             </li>
@@ -118,7 +118,7 @@ export function NewRequestPage() {
           Ask your landlord to link your account to your unit. Then you can report problems here.
         </Banner>
       ) : (
-        <form ref={formRef} className="sheet form-sheet form-sheet--narrow" onSubmit={onSubmit} noValidate aria-label="Report a concern">
+        <form ref={formRef} className="pane form-sheet form-sheet--narrow" onSubmit={onSubmit} noValidate aria-label="Report a concern">
           <div className="form-section">
             {formError ? <Banner tone="error">{formError}</Banner> : null}
             <p className="muted">

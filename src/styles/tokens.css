@@ -1,74 +1,116 @@
 /*
-  DIRECTION CONTRACT: "The Tear-Off Statement"
+  DIRECTION CONTRACT: "The Clear Record" (Liquid Glass)
 
-  THESIS: RentLink is a statement of account that only a landlord's hand can settle.
-  Confirming a payment tears the stub off, stamps PAID and numbers the receipt. It
-  refuses the category default: a rounded-card, blue KPI-tile dashboard.
+  THESIS: RentLink is one pane that landlord and tenant both look through. Every layer is
+  liquid glass over a soft colour field, and confirming a payment is the one act that
+  seals a pane green and numbers a receipt. It refuses the flat white admin template
+  and the paper metaphor it replaces.
 
-  OWN-WORLD: Two-ink print on white stock over a cool desk grey. Blue-black ink does the
-  work; one yellow highlighter sits behind ink text for what needs your eye; red, green
-  and blue are rubber-stamp inks for state only. Boxed small-caps fields, ruled ledgers,
-  dotted-leader summaries, perforated tear lines, 2px paper corners. Atkinson
-  Hyperlegible for everything, mono for serial numbers.
+  OWN-WORLD: Translucent panes with a luminous 1px rim (bright at opposite corners),
+  long soft offset shadows, concentric radii and capsule controls, a floating sidebar,
+  top bar and tab bar. RentLink's own pair stays: deep ink-navy and the yellow
+  highlighter, now glass (the "Link" chip, the sliding selection, the due-date mark).
+  Status colours stay green, red and blue. Inter (SF on Apple), mono for serial numbers.
 
   STORY: The landlord sees what is owed, confirms a payment in two moves, and both sides
-  hold the same numbered receipt. The tenant opens the app and sees one amount and one date.
+  hold the same numbered receipt. The tenant sees one amount and one date.
 
-  FIRST VIEWPORT: Ink rail on the left. On the desk, a document header (Statement of
-  Account, month, property scope), then the Summary of Account sheet with dotted-leader
-  lines and the Amount Outstanding box, then the bills waiting to be confirmed.
+  FIRST VIEWPORT: Floating glass sidebar; a large page title; the summary pane over the
+  colour field; bills waiting for payment below. On a phone, a floating top bar and tab bar.
 
-  FORM: Grounded candidate 5 of 7 (Statement & Stub). No staging challenger kept.
-  Seed key 45814f36.
+  FORM: Pinned by the user (Apple Liquid Glass, keep the RentLink identity). No concept roll.
 */
 
 :root {
-  color-scheme: light;
+  /* Follows the system; html[data-theme] (set by the theme toggle) overrides it. */
+  color-scheme: light dark;
 
-  /* Ink and stock */
-  --ink: #15181f;
-  --ink-hover: #2a2f3a;
-  --ink-soft: #424857;
-  --ink-faint: #6b7280;
-  --stock: #ffffff;
-  --stock-tint: #f5f6f8;
-  --desk: #e8eaee;
-  --rule: #cdd1d8;
-  --rule-soft: #e3e6ea;
-  /* The visible edge of a sheet lying under another: darker than a hairline so a stack of paper reads on the desk */
-  --edge: #b3b8c2;
+  /* ---------- Ink: text ---------- */
+  --ink: light-dark(#141a2b, #f4f6fc);
+  --ink-2: light-dark(#3a4563, rgb(232 236 252 / 0.78));
+  --ink-3: light-dark(#55607a, rgb(232 236 252 / 0.66));
+  /* The brand ink in both schemes: text that sits on the yellow highlighter */
+  --ink-fixed: #141a2b;
 
-  /* Highlighter: always a background behind ink text */
+  /* ---------- Brand highlighter ---------- */
   --hi: #ffe14d;
-  --hi-wash: #fff4b8;
+  --hi-2: #ffd21f;
+  --hi-wash: light-dark(rgb(255 225 77 / 0.5), rgb(255 225 77 / 0.16));
+  --hi-text: light-dark(#141a2b, #ffe14d);
 
-  /* Stamp inks: state only */
-  --green: #0e6b45;
-  --green-wash: #e3f4ea;
-  --red: #b3261e;
-  --red-wash: #fbe7e5;
-  --blue: #1d4fb8;
-  --blue-wash: #e4ecfb;
+  /* ---------- State colours (text, and a translucent wash behind it) ---------- */
+  --green: light-dark(#0f6b3f, #7fe3a6);
+  --green-wash: light-dark(rgb(52 199 89 / 0.2), rgb(52 199 89 / 0.2));
+  --red: light-dark(#b3261e, #ff9a92);
+  --red-wash: light-dark(rgb(255 59 48 / 0.14), rgb(255 69 58 / 0.22));
+  --blue: light-dark(#1d4fb8, #a9c4ff);
+  --blue-wash: light-dark(rgb(29 79 184 / 0.12), rgb(120 160 255 / 0.2));
+  --link: light-dark(#1d4fb8, #a9c4ff);
+  --focus: light-dark(#141a2b, #ffe14d);
 
-  /* Rail (second neutral layer) */
-  --rail-text: #e9ebee;
-  --rail-soft: #a9afbb;
-  --rail-rule: #2f3541;
+  /* ---------- Glass ---------- */
+  --field: light-dark(#e8ebf3, #090d18);
+  --glass-thin: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.07));
+  --glass: light-dark(rgb(255 255 255 / 0.66), rgb(28 35 62 / 0.62));
+  --glass-thick: light-dark(rgb(255 255 255 / 0.8), rgb(22 28 50 / 0.8));
+  --glass-clear: light-dark(rgb(255 255 255 / 0.76), rgb(18 23 44 / 0.8));
+  --glass-solid: light-dark(#f4f6fc, #141a30);
+  --glass-hover: light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.12));
+  --glass-well: light-dark(rgb(255 255 255 / 0.46), rgb(255 255 255 / 0.05));
+  --edge-hi: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.34));
+  --rim-1: light-dark(rgb(255 255 255 / 0.98), rgb(255 255 255 / 0.46));
+  --rim-2: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.1));
+  --rim-3: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.05));
+  --rim-4: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.26));
+  --sheen: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1));
+  --edge-glow: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.1));
+  --hairline: light-dark(rgb(20 26 43 / 0.07), rgb(255 255 255 / 0.06));
+  --line: light-dark(rgb(20 26 43 / 0.1), rgb(255 255 255 / 0.1));
+  --line-strong: light-dark(rgb(20 26 43 / 0.18), rgb(255 255 255 / 0.2));
+  --field-fill: light-dark(rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.07));
+  --field-border: light-dark(rgb(58 69 99 / 0.62), rgb(232 236 252 / 0.45));
+  --scrim: light-dark(rgb(20 26 43 / 0.3), rgb(2 4 10 / 0.55));
 
-  /* Type */
-  --font-sans: 'Atkinson Hyperlegible Next Variable', 'RL Peso', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: 'Atkinson Hyperlegible Mono Variable', 'RL Peso', ui-monospace, 'SFMono-Regular', Menlo, Consolas, monospace;
-  --fs-tiny: 0.6875rem;
-  --fs-label: 0.75rem;
+  /* Shadows are offset and soft, never a zero-offset halo */
+  --shadow-0: light-dark(rgb(20 26 43 / 0.06), rgb(0 0 0 / 0.3));
+  --shadow-1: light-dark(rgb(40 56 120 / 0.14), rgb(0 0 0 / 0.38));
+  --shadow-2: light-dark(rgb(40 56 120 / 0.2), rgb(0 0 0 / 0.46));
+  --shadow-pane: 0 1px 1px var(--shadow-0), 0 8px 20px -6px var(--shadow-1), 0 24px 48px -20px var(--shadow-2);
+  --shadow-float: 0 2px 3px var(--shadow-0), 0 14px 30px -8px var(--shadow-1), 0 34px 64px -24px var(--shadow-2);
+
+  /* Primary button: ink glass in light, the highlighter itself in dark */
+  --primary-top: light-dark(#2d3a5f, #ffeb7a);
+  --primary-bottom: light-dark(#141a2b, #ffd52e);
+  --primary-top-hover: light-dark(#3a4876, #fff097);
+  --primary-bottom-hover: light-dark(#1d2540, #ffdc4d);
+  --on-primary: light-dark(#ffffff, #141a2b);
+  --primary-ring: light-dark(rgb(20 26 43 / 0.9), rgb(255 210 31 / 0.9));
+  --primary-shadow: light-dark(rgb(20 26 43 / 0.45), rgb(255 210 31 / 0.35));
+
+  /* The logo's ink-glass stub: lifted in dark so it still reads against dark glass */
+  --logo-a: light-dark(#3b4878, #6574b0);
+  --logo-b: light-dark(#141a2b, #2b3665);
+
+  /* The colour field the glass sits on (role pages shift the hues) */
+  --wp-a: light-dark(#a3c2ff, rgb(42 76 255 / 0.5));
+  --wp-b: light-dark(#c8b4ff, rgb(122 60 255 / 0.36));
+  --wp-c: light-dark(#ffe18a, rgb(190 140 0 / 0.3));
+  --wp-d: light-dark(#a4ead9, rgb(0 160 150 / 0.3));
+
+  /* ---------- Type ---------- */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace;
+  --fs-caption: 0.75rem;
   --fs-meta: 0.8125rem;
-  --fs-ui: 0.875rem;
+  --fs-ui: 0.9375rem;
   --fs-body: 1rem;
-  --fs-title: 1.125rem;
-  --fs-h2: 1.375rem;
-  --fs-h1: 1.75rem;
-  --fs-amount: 2.25rem;
+  --fs-head: 1.0625rem;
+  --fs-title: 1.25rem;
+  --fs-h2: 1.5rem;
+  --fs-h1: 2.125rem;
+  --fs-amount: 3rem;
 
-  /* Space (4px base) */
+  /* ---------- Space (4px base) ---------- */
   --s-1: 4px;
   --s-2: 8px;
   --s-3: 12px;
@@ -78,23 +120,55 @@
   --s-7: 48px;
   --s-8: 64px;
 
-  /* Shape */
-  --radius: 2px;
-  --bw: 1px;
-  --bw-box: 1.5px;
+  /* ---------- Shape: concentric radii, capsules for controls ---------- */
+  --r-xl: 32px;
+  --r-lg: 26px;
+  --r-md: 18px;
+  --r-sm: 12px;
+  --r-xs: 8px;
+  --r-pill: 999px;
 
-  /* Depth: flat by default; stacked sheets only on documents; shadow only on overlays */
-  --stack: 0 1px 0 var(--edge), 0 3px 0 -1px var(--stock), 0 4px 0 -1px var(--edge);
-  --overlay: 0 12px 32px rgb(21 24 31 / 0.18);
-
-  /* Motion */
-  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  /* ---------- Motion ---------- */
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-snap: cubic-bezier(0.16, 1, 0.3, 1);
   --dur-fast: 150ms;
-  --dur: 220ms;
+  --dur: 240ms;
+  --dur-slow: 420ms;
 
-  /* Layout */
-  --rail-w: 248px;
+  /* ---------- Layout ---------- */
+  --sidebar-w: 272px;
   --content-max: 1120px;
   --tap: 44px;
-  --bottom-bar: 64px;
+  --topbar-h: 56px;
+  --tabbar-h: 64px;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}
+
+/* Each role gets its own hue in the field, so switching accounts feels like switching rooms */
+:root[data-role='tenant'] {
+  --wp-a: light-dark(#a9e3dc, rgb(0 160 150 / 0.42));
+  --wp-b: light-dark(#c9dcff, rgb(42 76 255 / 0.38));
+  --wp-c: light-dark(#ffe9a0, rgb(190 140 0 / 0.32));
+  --wp-d: light-dark(#d8ecff, rgb(60 120 255 / 0.3));
+}
+
+:root[data-role='staff'] {
+  --wp-a: light-dark(#ffd9b8, rgb(220 110 20 / 0.36));
+  --wp-b: light-dark(#ffc9d9, rgb(220 50 110 / 0.3));
+  --wp-c: light-dark(#ffe9a0, rgb(190 140 0 / 0.32));
+  --wp-d: light-dark(#cfc5ff, rgb(110 70 240 / 0.34));
+}
+
+:root[data-role='admin'] {
+  --wp-a: light-dark(#c9c8ff, rgb(90 70 240 / 0.46));
+  --wp-b: light-dark(#a9c6ff, rgb(42 76 255 / 0.4));
+  --wp-c: light-dark(#e6c8ff, rgb(170 60 230 / 0.3));
+  --wp-d: light-dark(#bfd0e8, rgb(40 110 170 / 0.32));
 }

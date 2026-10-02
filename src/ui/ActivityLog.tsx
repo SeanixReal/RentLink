@@ -2,7 +2,7 @@ import { Check } from 'lucide-react'
 import { formatDate, formatTime } from '@/domain/dates'
 import type { MaintenanceRequest, RequestEvent } from '@/domain/types'
 import { useApp } from '@/store/AppStore'
-import { RequestStamp } from './Stamp'
+import { RequestChip } from './Chip'
 import { cx } from './cx'
 
 /**
@@ -33,7 +33,7 @@ export function ActivityLog({ request }: { request: MaintenanceRequest }) {
       case 'status':
         return (
           <>
-            {name(e.byId)} set the status to {e.status ? <RequestStamp status={e.status} /> : null}
+            {name(e.byId)} set the status to {e.status ? <RequestChip status={e.status} /> : null}
           </>
         )
       default:
@@ -42,7 +42,7 @@ export function ActivityLog({ request }: { request: MaintenanceRequest }) {
   }
 
   return (
-    <ol className="log" aria-label="Activity log">
+    <ol className="log pane" aria-label="Activity log">
       {events.map((e) => (
         <li key={e.id} className="log__row">
           <time className="log__when" dateTime={e.at}>

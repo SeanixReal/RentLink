@@ -13,7 +13,7 @@ import { Ledger } from '@/ui/Ledger'
 import type { Column } from '@/ui/Ledger'
 import { Money } from '@/ui/Money'
 import { PageHeader } from '@/ui/PageHeader'
-import { ActiveStamp } from '@/ui/Stamp'
+import { ActiveChip } from '@/ui/Chip'
 
 interface Row {
   payment: Payment
@@ -102,7 +102,7 @@ function PaymentHistory({ role, payments }: ListProps) {
       render: (r) => (r.payment.reference ? <span className="mono">{r.payment.reference}</span> : <span className="muted">None</span>),
     },
     { key: 'amount', header: 'Amount', numeric: true, render: (r) => <Money value={r.payment.amount} /> },
-    { key: 'status', header: 'Status', lower: true, render: () => <ActiveStamp active quiet activeLabel="Confirmed" /> },
+    { key: 'status', header: 'Status', lower: true, render: () => <ActiveChip active quiet activeLabel="Confirmed" /> },
     {
       key: 'open',
       header: 'Open',

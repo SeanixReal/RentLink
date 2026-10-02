@@ -149,7 +149,7 @@ export function TenantFormPage() {
         meta={isEdit ? `${editingRow?.unit.label} · ${editingRow?.property.name}` : 'Register the tenant and link them to a unit in one step.'}
       />
 
-      <form ref={formRef} className="sheet form-sheet" onSubmit={onSubmit} noValidate aria-label="Tenant and rental agreement">
+      <form ref={formRef} className="pane form-sheet" onSubmit={onSubmit} noValidate aria-label="Tenant and rental agreement">
         {formError ? (
           <div className="form-section">
             <Banner tone="error">{formError}</Banner>
@@ -157,7 +157,7 @@ export function TenantFormPage() {
         ) : null}
 
         <div className="form-section">
-          <h2 className="stub__title">Tenant account</h2>
+          <h2 className="pane__title">Tenant account</h2>
           {!isEdit ? (
             <ChoiceGroup
               legend="Account"
@@ -224,7 +224,7 @@ export function TenantFormPage() {
         </div>
 
         <div className="form-section">
-          <h2 className="stub__title">Rental agreement</h2>
+          <h2 className="pane__title">Rental agreement</h2>
           <div className="form-grid">
             <SelectField
               label="Property"

@@ -8,7 +8,7 @@ import type { Bill, MaintenanceRequest } from '@/domain/types'
 import { useApp } from '@/store/AppStore'
 import { summarizeLandlord, useLandlordActivity, useLandlordScope } from '@/store/scopes'
 import { ButtonLink } from '@/ui/Button'
-import { Band, Leader } from '@/ui/Document'
+import { PaneHead, Line } from '@/ui/Pane'
 import { EmptyState } from '@/ui/EmptyState'
 import { Ledger } from '@/ui/Ledger'
 import type { Column } from '@/ui/Ledger'
@@ -16,7 +16,7 @@ import { Money } from '@/ui/Money'
 import { PageHeader } from '@/ui/PageHeader'
 import { Serial } from '@/ui/Serial'
 import { serialize } from '@/ui/serialize'
-import { BillStamp, RequestStamp } from '@/ui/Stamp'
+import { BillChip, RequestChip } from '@/ui/Chip'
 
 const BILLS_SHOWN = 6
 
@@ -92,7 +92,7 @@ export function LandlordDashboard() {
       ),
     },
     { key: 'amount', header: 'Amount', numeric: true, render: (b) => <Money value={b.amountDue} /> },
-    { key: 'status', header: 'Status', render: (b) => <BillStamp status={billStatus(b, today)} /> },
+    { key: 'status', header: 'Status', render: (b) => <BillChip status={billStatus(b, today)} /> },
     {
       key: 'act',
       header: 'Action',
@@ -121,25 +121,25 @@ export function LandlordDashboard() {
         }
       />
 
-      <section className="sheet sheet--doc summary" aria-labelledby="summary-title">
-        <Band>
+      <section className="pane summary" aria-labelledby="summary-title">
+        <PaneHead>
           <span id="summary-title">Summary of account · {month}</span>
-        </Band>
+        </PaneHead>
         <div className="summary__body">
           {/* This column foots: unpaid plus overdue, a double rule, then the total. */}
           <div className="summary__group">
             <h2 className="summary__title">Owed by tenants</h2>
-            <Leader label="Unpaid, not yet due" sub={bills(summary.unpaidCount)}>
+            <Line label="Unpaid, not yet due" sub={bills(summary.unpaidCount)}>
               <Money value={summary.unpaidAmount} />
-            </Leader>
-            <Leader label="Overdue" sub={bills(summary.overdueCount)}>
+            </Line>
+            <Line label="Overdue" sub={bills(summary.overdueCount)}>
               <span className={summary.overdueCount > 0 ? 'is-overdue' : undefined}>
                 <Money value={summary.overdueAmount} />
               </span>
-            </Leader>
-            <Leader total label="Amount outstanding" sub={outstandingBills === 0 ? 'Everything billed has been paid' : bills(outstandingBills)}>
+            </Line>
+            <Line total label="Amount outstanding" sub={outstandingBills === 0 ? 'Everything billed has been paid' : bills(outstandingBills)}>
               <Money value={outstanding} display />
-            </Leader>
+            </Line>
             {summary.overdueCount > 0 ? (
               <Link className="summary__link" to="/landlord/billing">
                 <span className="mark">{summary.overdueCount} overdue</span>, review bills
@@ -149,17 +149,17 @@ export function LandlordDashboard() {
 
           <div className="summary__group">
             <h2 className="summary__title">This month</h2>
-            <Leader label="Collected" sub={`${collectedCount} ${collectedCount === 1 ? 'payment' : 'payments'} confirmed`}>
+            <Line label="Collected" sub={`${collectedCount} ${collectedCount === 1 ? 'payment' : 'payments'} confirmed`}>
               <Money value={summary.collectedThisMonth} />
-            </Leader>
-            <Leader label="Units occupied">
+            </Line>
+            <Line label="Units occupied">
               <span className="num">
                 {summary.occupiedUnits} of {summary.totalUnits}
               </span>
-            </Leader>
-            <Leader label="Open maintenance requests" sub={summary.unassignedRequests > 0 ? `${summary.unassignedRequests} not yet assigned` : undefined}>
+            </Line>
+            <Line label="Open maintenance requests" sub={summary.unassignedRequests > 0 ? `${summary.unassignedRequests} not yet assigned` : undefined}>
               <span className="num">{summary.openRequests}</span>
-            </Leader>
+            </Line>
           </div>
         </div>
       </section>
@@ -205,7 +205,7 @@ export function LandlordDashboard() {
                       </span>
                     </span>
                     <span className="row-link__aside">
-                      <RequestStamp status={r.status} />
+                      <RequestChip status={r.status} />
                     </span>
                   </Link>
                 </li>

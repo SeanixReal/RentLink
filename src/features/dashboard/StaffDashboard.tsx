@@ -7,7 +7,7 @@ import { useStaffScope } from '@/store/scopes'
 import { EmptyState } from '@/ui/EmptyState'
 import { PageHeader } from '@/ui/PageHeader'
 import { Serial } from '@/ui/Serial'
-import { RequestStamp } from '@/ui/Stamp'
+import { RequestChip } from '@/ui/Chip'
 
 export function StaffDashboard() {
   const { ix } = useApp()
@@ -27,18 +27,18 @@ export function StaffDashboard() {
       />
 
       {/* The three statuses, counted: one line, so the work queue below starts in the first screen */}
-      <ul className="tally" aria-label="Your assigned requests by status">
+      <ul className="tally pane" aria-label="Your assigned requests by status">
         <li>
           <span className="tally__n">{pending}</span>
-          <RequestStamp status="Pending" />
+          <RequestChip status="Pending" />
         </li>
         <li>
           <span className="tally__n">{progress}</span>
-          <RequestStamp status="In Progress" />
+          <RequestChip status="In Progress" />
         </li>
         <li>
           <span className="tally__n">{resolved}</span>
-          <RequestStamp status="Resolved" />
+          <RequestChip status="Resolved" />
         </li>
       </ul>
 
@@ -66,7 +66,7 @@ export function StaffDashboard() {
                     </span>
                   </span>
                   <span className="row-link__aside">
-                    <RequestStamp status={r.status} />
+                    <RequestChip status={r.status} />
                   </span>
                 </Link>
               </li>

@@ -140,7 +140,7 @@ export function GenerateBillPage() {
       />
 
       <div className="split">
-        <form ref={formRef} className="sheet form-sheet" onSubmit={onSubmit} noValidate aria-label="Bill details">
+        <form ref={formRef} className="pane form-sheet" onSubmit={onSubmit} noValidate aria-label="Bill details">
           <div className="form-section">
             {formError ? <Banner tone="error">{formError}</Banner> : null}
             <SelectField
@@ -196,10 +196,9 @@ export function GenerateBillPage() {
               tenant={row.tenant}
               unit={row.unit}
               property={row.property}
-              tearLabel="Landlord’s stub"
-              stub={
-                <section className="stub">
-                  <h2 className="stub__title">Landlord’s stub</h2>
+              well={
+                <section className="well">
+                  <h2 className="pane__title">Confirm payment</h2>
                   <p className="muted">
                     Once this bill is issued, record the tenant’s payment here. Confirming it marks the bill Paid and
                     creates the receipt.

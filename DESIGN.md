@@ -1,84 +1,100 @@
 ---
 name: RentLink
-description: A statement of account that only the landlord's hand can settle. Printed statements, perforated stubs, and stamped receipts for rent in the Philippines.
+description: One pane that landlord and tenant both look through. Liquid glass over a soft colour field, in RentLink's own ink-navy and highlighter yellow.
 colors:
-  ink: "#15181F"
-  ink-hover: "#2A2F3A"
-  ink-soft: "#424857"
-  ink-faint: "#6B7280"
-  stock: "#FFFFFF"
-  stock-tint: "#F5F6F8"
-  desk: "#E8EAEE"
-  rule: "#CDD1D8"
-  rule-soft: "#E3E6EA"
-  edge: "#B3B8C2"
+  ink: "#141A2B"
+  ink-2: "#3A4563"
+  ink-3: "#55607A"
+  ink-on-dark: "#F4F6FC"
+  ink-2-on-dark: "rgb(232 236 252 / 0.78)"
+  ink-3-on-dark: "rgb(232 236 252 / 0.66)"
   highlighter: "#FFE14D"
-  highlighter-wash: "#FFF4B8"
-  stamp-green: "#0E6B45"
-  stamp-green-wash: "#E3F4EA"
-  stamp-red: "#B3261E"
-  stamp-red-wash: "#FBE7E5"
-  stamp-blue: "#1D4FB8"
-  stamp-blue-wash: "#E4ECFB"
-  rail-text: "#E9EBEE"
-  rail-soft: "#A9AFBB"
-  rail-rule: "#2F3541"
+  highlighter-deep: "#FFD21F"
+  field: "#E8EBF3"
+  field-on-dark: "#090D18"
+  glass: "rgb(255 255 255 / 0.66)"
+  glass-thick: "rgb(255 255 255 / 0.8)"
+  glass-thin: "rgb(255 255 255 / 0.4)"
+  glass-on-dark: "rgb(28 35 62 / 0.62)"
+  glass-thick-on-dark: "rgb(22 28 50 / 0.8)"
+  glass-thin-on-dark: "rgb(255 255 255 / 0.07)"
+  paid-green: "#0F6B3F"
+  paid-green-on-dark: "#7FE3A6"
+  overdue-red: "#B3261E"
+  overdue-red-on-dark: "#FF9A92"
+  progress-blue: "#1D4FB8"
+  progress-blue-on-dark: "#A9C4FF"
+  seal-green: "#13884B"
+  seal-green-deep: "#0B6A38"
 typography:
   display:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "2.25rem"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "3rem"
+    fontWeight: 700
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  headline:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "2.125rem"
     fontWeight: 700
     lineHeight: 1.1
-  headline:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "1.75rem"
-    fontWeight: 800
-    lineHeight: 1.12
-    letterSpacing: "-0.01em"
-  headline-sm:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "1.375rem"
-    fontWeight: 800
-    lineHeight: 1.2
+    letterSpacing: "-0.03em"
   title:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 800
-    lineHeight: 1.3
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "1.25rem"
+    fontWeight: 650
+    lineHeight: 1.2
+    letterSpacing: "-0.016em"
   body:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
     fontSize: "1rem"
     fontWeight: 400
     lineHeight: 1.5
-  ui:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 400
-    lineHeight: 1.4
-  meta:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 400
-    lineHeight: 1.4
-  label:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
-    fontSize: "0.75rem"
+    letterSpacing: "-0.006em"
+  display-phone:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "2.5rem"
     fontWeight: 700
-    lineHeight: 1.2
-    letterSpacing: "0.07em"
-  tiny:
-    fontFamily: "Atkinson Hyperlegible Next Variable, RL Peso, system-ui, sans-serif"
+    lineHeight: 1.05
+    letterSpacing: "-0.035em"
+  wordmark:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "1.375rem"
+    fontWeight: 700
+    lineHeight: 1
+    letterSpacing: "-0.035em"
+  tab-label:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
     fontSize: "0.6875rem"
-    fontWeight: 700
+    fontWeight: 600
     lineHeight: 1.1
+  ui:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.1
+  meta:
+    fontFamily: "-apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 600
+    lineHeight: 1.4
   serial:
-    fontFamily: "Atkinson Hyperlegible Mono Variable, RL Peso, ui-monospace, monospace"
-    fontSize: "0.875rem"
-    fontWeight: 500
+    fontFamily: "ui-monospace, 'SF Mono', 'Cascadia Mono', 'Roboto Mono', Menlo, Consolas, monospace"
+    fontSize: "0.75rem"
+    fontWeight: 600
     lineHeight: 1.3
 rounded:
-  paper: "2px"
-  stamp: "4px"
+  xl: "32px"
+  sidebar: "30px"
+  lg: "26px"
+  track: "22px"
+  md: "18px"
+  nav: "16px"
+  field: "14px"
+  sm: "12px"
+  chip: "9px"
+  xs: "8px"
+  pill: "999px"
 spacing:
   xs: "4px"
   sm: "8px"
@@ -89,222 +105,220 @@ spacing:
 components:
   button-primary:
     backgroundColor: "{colors.ink}"
-    textColor: "{colors.stock}"
-    rounded: "{rounded.paper}"
-    padding: "0 16px"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
     height: "40px"
-  button-primary-hover:
-    backgroundColor: "{colors.ink-hover}"
+  button-primary-on-dark:
+    backgroundColor: "{colors.highlighter}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
+    height: "40px"
   button-secondary:
-    backgroundColor: "{colors.stock}"
+    backgroundColor: "{colors.glass-thin}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.paper}"
-    padding: "0 16px"
+    rounded: "{rounded.pill}"
+    padding: "0 18px"
     height: "40px"
-  button-danger:
-    backgroundColor: "{colors.stock}"
-    textColor: "{colors.stamp-red}"
-    rounded: "{rounded.paper}"
-    padding: "0 16px"
-    height: "40px"
-  stamp-paid:
-    backgroundColor: "{colors.stock}"
-    textColor: "{colors.stamp-green}"
-    rounded: "{rounded.paper}"
-    padding: "2px 7px"
-  stamp-overdue:
-    backgroundColor: "{colors.stamp-red-wash}"
-    textColor: "{colors.stamp-red}"
-    rounded: "{rounded.paper}"
-    padding: "2px 7px"
-  stamp-unpaid:
-    backgroundColor: "{colors.highlighter-wash}"
+  chip-overdue:
+    backgroundColor: "rgb(255 59 48 / 0.14)"
+    textColor: "{colors.overdue-red}"
+    rounded: "{rounded.pill}"
+    padding: "0 10px 0 8px"
+    height: "24px"
+  chip-unpaid:
+    backgroundColor: "rgb(255 225 77 / 0.5)"
     textColor: "{colors.ink}"
-    rounded: "{rounded.paper}"
-    padding: "2px 7px"
-  stamp-progress:
-    backgroundColor: "{colors.stamp-blue-wash}"
-    textColor: "{colors.stamp-blue}"
-    rounded: "{rounded.paper}"
-    padding: "2px 7px"
+    rounded: "{rounded.pill}"
+    padding: "0 10px 0 8px"
+    height: "24px"
+  pane:
+    backgroundColor: "{colors.glass}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.lg}"
+    padding: "24px"
   field-input:
-    backgroundColor: "{colors.stock}"
+    backgroundColor: "rgb(255 255 255 / 0.82)"
     textColor: "{colors.ink}"
-    rounded: "{rounded.paper}"
-    padding: "10px 12px"
-    height: "44px"
+    rounded: "{rounded.field}"
+    padding: "11px 14px"
+    height: "46px"
+  paid-seal:
+    backgroundColor: "{colors.seal-green}"
+    textColor: "#FFFFFF"
+    rounded: "{rounded.pill}"
+    padding: "6px 16px 6px 7px"
 ---
 
 # Design System: RentLink
 
 ## Overview
 
-**Creative North Star: "The Tear-Off Statement"**
+**Creative North Star: "The Clear Record"**
 
-RentLink looks like the paper it replaces: a printed statement with a perforated payment stub, and the receipt that comes off it. The one decisive act in the product is the landlord confirming a payment, so the system gives that act the weight of a physical gesture: the stub tears away along its perforation, a PAID stamp lands with its date, and a numbered receipt exists. Everything else is quiet, standard application chrome that gets out of the way of the task.
+RentLink is one pane that landlord and tenant both look through. The product's whole promise is that both sides read the same accurate record, so the interface is made of glass: translucent panes that float over a soft colour field, with the field showing through. The single decisive act in the product, the landlord confirming a payment, is the one moment the glass changes state: the bill's pane sets a green seal and a numbered receipt exists.
 
-The world is a two-ink print job on white stock. Blue-black ink does all the work: text, rules, boxes, primary actions. A single yellow highlighter marks whatever needs the reader's eye (the page they are on, the due date, an unpaid bill). Red, green and blue appear only as rubber-stamp inks for state. Corners are paper-square. Structure comes from ruled lines and boxed small-caps fields, the way forms and utility statements are laid out, not from cards, shadows or gradients.
+The look is Apple's Liquid Glass, built for the web and kept to RentLink's own identity. Panes carry a luminous 1px rim that catches light at opposite corners, a soft sheen from the top and long soft offset shadows. Navigation floats: a glass sidebar beside the content on wide screens, a glass top bar and tab bar on phones, with the page scrolling underneath so the blur is doing real work. Controls are capsules. Corners are concentric, so a tile inside a pane curves with the pane. Dark and light are both first class and follow the system, with a manual toggle.
 
-The statement grammar (header band, boxed fields, tear line, stamp, serial number) is reserved for **documents**: a bill, a receipt, a maintenance ticket, a notice, and the landlord's Summary of Account. Lists, forms, navigation and settings stay plain and familiar. A landlord scanning forty rows should never feel they are looking at a costume. Two deliberate echoes sit outside documents: the navigation rail's notched tear-off edge, and the sign-in screen's "prototype demo" stub, which is torn off the sign-in sheet along a perforation.
+The brand survives the change of material. RentLink's ink-navy and its highlighter yellow are still the two colours that matter: ink is text, the primary action and the logo's stub; the highlighter marks whatever is current or needs an eye (the "Link" in the wordmark, the sliding selection in every nav and filter, the due date, Unpaid and Pending). The house-in-a-ticket-stub mark is still the logo, now a piece of ink glass. Serial numbers (BL-, RC-, MR-) stay in a monospaced face.
 
 **Key Characteristics:**
-- Two inks plus one highlighter; stamp colors carry state, with one named exception (the pre-printed red receipt number).
-- Boxed fields with small-caps labels above the value, joined into strips that wrap without gaps.
-- Ruled ledger tables with right-aligned tabular amounts. Columns that add up are footed under a double rule: the Summary of Account, the Billing and Payment history tables, the accounts register.
-- Serial numbers (BL-, RC-, MR-) always in the monospaced face and never broken across lines, wherever they appear.
-- Stamps are signals. In long lists the default and finished states (Paid, Resolved, Active, Confirmed) are quiet text so only Unpaid, Overdue, Pending and In Progress carry a stamp.
-- Documents only: tear line, large stamp, header band. Plain UI everywhere else.
-- Paper-square 2px corners; depth from borders and stacked-sheet edges, not blur. A tenant's statement shows one extra sheet edge for each other open bill under it.
+- Glass panes over a smooth colour field; the field is static and soft so content panes need no blur.
+- Blur only on floating layers that overlay scrolling content (top bar, tab bar, dialogs, sheets, toasts) and on the statement over its stack.
+- One sliding yellow "thumb" behind the current item of the sidebar, tab bar, segmented controls, tab lists and theme toggle.
+- Ink and highlighter as the brand pair; green, red and blue only to say state.
+- Capsule controls, concentric radii (32, 26, 18, 12), squircle icon tiles.
+- Light and dark from one set of tokens (`light-dark()`), each role's page tinted with its own hue.
+- Inter, with San Francisco first on Apple devices; tabular numerals and the real ₱ sign for money.
 
 ## Colors
 
-A restrained neutral system (ink, white stock, cool desk grey) with one highlighter accent and three stamp inks reserved for state. The navigation rail is the second neutral layer: the ink itself, with its own light text tints.
+A restrained neutral system (ink, translucent white or night glass) with the highlighter as the single accent and three state colours. The colour field behind the glass supplies the atmosphere; the UI itself stays quiet.
 
 ### Primary
-- **Highlighter Yellow** (#FFE14D): the single accent. Always a background behind ink text (the active navigation item, the due date on a statement, an Unpaid or Pending stamp, a selected segment, a tab's top edge). Never used as text color.
-- **Highlighter Wash** (#FFF4B8): a paler fill for stamps, choice cards and soft attention banners.
+- **Statement Ink** (#141A2B): all primary text in light mode, the primary button (as a navy glass gradient from #2D3A5F to #141A2B), the logo's stub. In dark mode text becomes **Ink on Dark** (#F4F6FC).
+- **Highlighter Yellow** (#FFE14D, deeper #FFD21F): the brand accent, always a background behind ink text: the "Link" chip, the sliding thumb, `mark` swipes on due dates and "Unassigned", Unpaid and Pending chips (as a wash), the first-run icon, the "Prototype demo" tag. In dark mode it is also the primary button (gradient #FFEB7A to #FFD52E, ink text) and the focus ring.
 
 ### Neutral
-- **Statement Ink** (#15181F): all primary text, rules that matter, box borders, primary buttons, document header bands and the navigation rail. **Ink Hover** (#2A2F3A) is its pressed-state lift.
-- **Soft Ink** (#424857): secondary text and small-caps labels on any surface (7.6:1 on the desk).
-- **Faint Ink** (#6B7280): placeholders and disabled text on white only; never on the desk or tinted fills.
-- **Stock White** (#FFFFFF): documents, tables, forms, inputs.
-- **Stock Tint** (#F5F6F8): table header bands, the stub region, quiet fills inside a sheet.
-- **Desk Grey** (#E8EAEE): the application canvas behind the documents.
-- **Rule Grey** (#CDD1D8) and **Soft Rule** (#E3E6EA): hairlines and row dividers.
-- **Sheet Edge** (#B3B8C2): the visible edge of a sheet lying under another. Darker than a hairline so a stack of paper reads against the desk.
-- **Rail Text** (#E9EBEE), **Rail Soft** (#A9AFBB), **Rail Rule** (#2F3541): text and dividers on the ink rail.
+- **Secondary Ink** (#3A4563; on dark rgb(232 236 252 / 0.78)): secondary text, tinted from the ink hue rather than grey.
+- **Tertiary Ink** (#55607A; on dark rgb(232 236 252 / 0.66)): meta lines, placeholders, column headers. Measured at 4.5:1 or better on every glass surface it sits on.
+- **The Field** (#E8EBF3 light, #090D18 dark): the base under the colour field, with four soft radial blooms. Each role shifts the hues: landlord blue and violet, tenant teal and sky, staff peach and rose, admin indigo and violet; the yellow bloom stays in all.
+- **Glass** in four densities: thin (white 40%, for controls), regular (66%, panes and lists), thick (80%, statements, forms, dialogs, receipts) and clear (76% light, 80% dark, the sign-in panes over their spheres). Night glass is rgb(28 35 62 / 0.62), thick rgb(22 28 50 / 0.8), thin white 7%.
+- **Hairline** (ink at 10% light, white at 10% dark): the only divider.
 
-### Stamp inks (state only)
-- **Paid Green** (#0E6B45) on **#E3F4EA**: Paid, Resolved, Confirmed, Active.
-- **Overdue Red** (#B3261E) on **#FBE7E5**: Overdue, errors, destructive actions, the unread-work badge.
-- **Progress Blue** (#1D4FB8) on **#E4ECFB**: In Progress, informational banners.
-- Unpaid and Pending use ink on highlighter wash, not a fourth color.
+### State (text colour on a translucent wash of itself, always with an icon and the word)
+- **Paid Green** (#0F6B3F; dark #7FE3A6): Paid, Resolved, Confirmed, Active.
+- **Overdue Red** (#B3261E; dark #FF9A92): Overdue, errors, destructive actions, the overdue badge.
+- **Progress Blue** (#1D4FB8; dark #A9C4FF): In Progress, information, links.
+- **Seal Green** (#13884B to #0B6A38): the one solid green, reserved for the PAID seal, with white text at 4.5:1 or better.
 
 ### Named Rules
-**The Highlighter Rule.** Yellow is a background behind ink text, never a text color, and covers at most one navigation item and a handful of marks per screen. If everything is highlighted, nothing is. The brand itself also wears it: the "Link" in the wordmark, the person-initials avatar and the first-run icon.
+**The Highlighter Rule.** Yellow is a background behind ink text, never a text colour on light. It marks the current place (one thumb per control), the thing that needs an eye (a due date, an unassigned request) and the brand ("Link"). If everything is highlighted, nothing is. The one exception is dark mode, where yellow is also the primary button and the focus ring, because it is the brightest thing on a dark field.
 
-**The Stamp Ink Rule.** Green, red and blue exist to say state. Never use them for decoration, hover, or brand. Status is always icon plus word plus color; color alone never carries meaning. One exception is named and deliberate: the receipt number prints in stamp red, as the pre-printed serial does on a paper receipt book. Red count badges mean overdue work only; every other count badge is ink.
+**The Legibility Floor Rule.** Text on glass keeps 4.5:1 against the pixels actually behind it, not the nominal fill. Reading surfaces use thick glass; secondary text is tinted from the ink hue; a pixel-sampled audit (text hidden, background measured) runs over every screen in both schemes. Reduced transparency, increased contrast, forced colours and missing backdrop-filter all fall back to solid surfaces.
+
+**The Field Rule.** The colour field is smooth and static. Sharp spheres of colour appear in exactly one place, behind the sign-in panes, where the glass is meant to be seen working.
 
 ## Typography
 
-**UI Font:** Atkinson Hyperlegible Next (variable), with the system sans as fallback.
-**Serial / Reference Font:** Atkinson Hyperlegible Mono (variable).
-**Peso sign:** neither Atkinson face contains ₱ (U+20B1), so a ₱-only subset of Work Sans (SIL Open Font License, about 1 KB) is declared as the `RL Peso` fallback family and sits second in both stacks.
+**UI Font:** San Francisco on Apple devices (`-apple-system`), otherwise Inter (variable, SIL Open Font License), with `RL Peso` as the fallback for the peso sign.
+**Serial / Reference Font:** the system monospace (`ui-monospace`, SF Mono, Cascadia Mono, Consolas).
+**Peso sign:** Inter's Latin subset has no ₱ (U+20B1) and its Latin Extended file costs about 85 KB, so a ₱-only subset of Work Sans (about 1 KB, SIL OFL) is declared as `RL Peso` and sits third in the stack.
 
-**Character:** Atkinson Hyperlegible was drawn so that 0/O, 1/l/I and similar pairs cannot be confused, which is exactly what a record of amounts, dates and serial numbers needs, and it stays readable on small, low-end phones in daylight. One family carries headings, labels, tables and body; the monospace appears only for serials and references. Its zero is slashed: that is deliberate, not a rendering fault.
+**Character:** One humanist-grotesque family does everything, as SF does in Apple's own apps: large titles are bold and tightly tracked, body is plain, labels are semibold sentence case. Weight and size carry hierarchy; there is no uppercase tracking and no display face.
 
 ### Hierarchy
-- **Display** (700, 2.25rem, 1.1): the amount due and amount outstanding. Tabular numerals; the peso sign and centavos shrink around the pesos.
-- **Headline** (800, 1.75rem, 1.12): page titles on desktop (1.375rem on phones).
-- **Headline small** (800, 1.375rem, 1.2): the wordmark, document names, the PAID stamp.
-- **Title** (800, 1.125rem, 1.3): section headings and form-section headings.
+- **Display** (700, 3rem, 1.05, -0.035em; 2.5rem on phones): the amount due, the amount received, the footed total. Tabular numerals; the sign and centavos shrink around the pesos.
+- **Headline** (700, 2.125rem, 1.1, -0.03em; 1.5rem on phones): page titles.
+- **Title** (650, 1.25rem, -0.016em): section headings, dialog titles, empty-state titles.
+- **Head** (650, 1.0625rem): pane titles and group titles.
 - **Body** (400, 1rem, 1.5): prose and form values; prose capped near 68ch.
-- **UI** (400 to 700, 0.875rem): dense tables, buttons, navigation.
-- **Meta** (400, 0.8125rem): sub-lines under table values, hints.
-- **Label** (700, 0.75rem, 0.07em, uppercase): the small-caps label above every boxed field and table column, status stamps, document bands.
-- **Tiny** (700, 0.6875rem): phone tab-bar labels and the date inside the PAID stamp.
-- **Serial** (mono, 500, 0.875rem): BL-, RC- and MR- numbers and payment references.
+- **UI** (600, 0.9375rem): buttons, navigation, table cells, row titles.
+- **Meta** (600 for labels, 400 for sub-lines, 0.8125rem): field labels, fact labels, sub-lines.
+- **Caption** (600, 0.75rem): chips, badges, serial chips.
+- **Serial** (mono, 600, 0.75rem to 0.9375rem): BL-, RC- and MR- numbers and payment references, always one line.
 
 ### Named Rules
 **The Tabular Rule.** Every peso amount uses tabular numerals and the real ₱ sign, never the letters PHP, so columns of money line up on the right.
 
-**The Fixed Scale Rule.** Product type is a fixed rem scale (ratio roughly 1.125 to 1.25). No fluid clamp sizing.
+**The Fixed Scale Rule.** Product type is a fixed rem scale. No fluid clamp sizing.
 
-**The One Kicker Rule.** The small-caps eyebrow above a page title names a *document* (Statement of account, Bill, Receipt, Maintenance request, New bill). List and management pages have no eyebrow, because it would only repeat the title.
+**The Sentence Case Rule.** Labels, column headers and chips are sentence case. Uppercase tracked small caps belong to the paper design this replaced.
 
 ## Layout
 
-Operate surface. A fixed 248px navigation rail on the left in Statement Ink, the desk to its right with documents placed on it. Content is a single column up to about 1120px, with two-column splits only where a document needs its stub, a form needs its live preview, or a dashboard pairs two lists. Spacing is a 4px base (4, 8, 12, 16, 24, 32, 48).
+An Operate surface on a colour field. From 1024px the navigation is a floating glass sidebar (272px, 256px between 1024 and 1279) inset 16px from the window, and the content is a single column up to 1120px beside it. Below 1024px the sidebar becomes a floating glass top bar (logo and account) and a floating glass tab bar (up to five destinations, the rest and the account actions in a "More" sheet), and the page scrolls under both. Spacing is a 4px base (4, 8, 12, 16, 24, 32, 48, 64).
 
-Every document page opens with a **document header**: an optional small-caps eyebrow naming the document type, the page title, a one-line meta, and the primary action on the right.
+Every page opens with a header: an optional plain eyebrow naming the record, a large title, a one-line meta and the page's actions. A back link is a small glass pill.
 
-Responsive behavior is structural, from 360px up. Under 860px the rail becomes an ink top bar with a bottom tab bar for the role's main destinations (the rest, and the account actions, sit in a "More" sheet), and a landlord's property switcher moves into the page. Ledger tables adapt to the width of their own container, not the window: below about 880px they drop their low-priority columns, and below about 640px each row becomes a stacked statement line (label and value pairs). Boxed-field strips wrap with flex so a short last row stretches to fill. Nothing scrolls horizontally.
+Ledger tables adapt to the width of their own container, not the window: columns drop by priority below about 1060px and 860px, and below 640px every row becomes a stacked card of label and value pairs. Fact tiles wrap with flex so a short last row stretches to fill. Nothing scrolls horizontally from 360px up; a table that ever overflows scrolls inside its own pane rather than clipping.
+
+A route change fades the page content up by 8px over 420ms. Reduced motion shows the result without the movement.
 
 ## Elevation & Depth
 
-Flat by default. Documents sit on the desk with a 1px rule border and a stacked-sheet edge (two thin offset lines beneath, like duplicate copies under the top sheet). Overlays (confirm dialog, toasts, the phone menu sheet) are the only elements with a soft shadow, and they also carry a 1px ink border.
+Depth is made of three things: translucency, a rim of light and a soft shadow with an offset. A pane is a translucent fill with a sheen fading down from the top edge, a 1px rim drawn as a gradient (bright at the top-left and bottom-right corners, almost clear between) and a shadow that sits below it. There is no zero-offset glow.
 
 ### Shadow Vocabulary
-- **Stacked Sheets** (`box-shadow: 0 1px 0 #B3B8C2, 0 3px 0 -1px #FFFFFF, 0 4px 0 -1px #B3B8C2`): bill statements, request tickets, notices, the summary. A statement with other open bills under it adds one more pair of layers per bill (up to three). The receipt uses the same edge as a drop shadow.
-- **Overlay** (`box-shadow: 0 12px 32px rgb(21 24 31 / 0.18)`): dialogs and toasts only.
+- **Pane** (`box-shadow: 0 0 0 1px var(--hairline), 0 1px 1px, 0 8px 20px -6px, 0 24px 48px -20px`, tinted ink-blue in light, black in dark): panes, lists, ledgers, empty states.
+- **Float** (`0 0 0 1px var(--hairline), 0 2px 3px, 0 14px 30px -8px, 0 34px 64px -24px`): the sidebar, top bar, tab bar, dialogs, sheets and toasts.
+- **Control** (`0 0 0 1px ring, inset 0 1px 0 highlight, 0 1px 2px, 0 6px 12px -6px`): capsule buttons.
 
 ### Named Rules
-**The Flat-By-Default Rule.** Lists, forms and navigation have no shadow. Depth appears only on documents and overlays.
+**The Layer Rule.** Glass belongs to the layer that floats above content: navigation, panes, overlays. Glass is never nested in glass: inside a pane there are hairlines and inset fills (a fact tile, a well), not more panes.
+
+**The Blur Budget Rule.** `backdrop-filter` only where something scrolls or stacks underneath: the top bar, tab bar, dialogs, sheets, toasts, the statement over its stack layers and the sign-in panes over their spheres. Content panes get translucency without blur; on a smooth field the two look the same and the second is far cheaper on a low-end phone.
 
 ## Shapes
 
-Paper-square: one 2px corner radius on boxes, inputs, buttons, stamps and sheets. Two exceptions earn their place: the person-initials avatar is a circle, and the large PAID date stamp uses 4px corners, like a rubber stamp's slightly softened edge. Borders are 1px hairlines; boxed fields, inputs and the segmented control use 1.5px ink. The perforation is a dashed rule with semicircular notches cut into both edges. The navigation rail's right edge is notched like a tear-off edge. The receipt's top and bottom are a row of paper teeth.
+Concentric and rounded. Radii step 32 (hero panes, the sidebar at 30), 26 (panes, lists, ledgers), 18 (fact tiles, wells, banners, choice cards, demo tiles), 14 (fields), 12 (small insets), 8 (the highlighter swipe), and a full capsule for every control, chip, thumb and bar. A tile inside a pane curves with the pane. Icon tiles are squircles (48px at 16px radius). The logo's stub keeps its notched sides. The sliding thumb takes the radius of whatever it sits in: a capsule, 16px in the sidebar, 18px in a wrapped segmented control on a phone.
 
 ## Components
 
 ### Buttons
-- **Shape:** paper-square (2px), 40px minimum height (44px on touch widths), bold label, icon optional.
-- **Primary:** Statement Ink fill, white text. One per view.
-- **Secondary:** white fill, 1.5px ink border, ink text. The default for row actions.
-- **Ghost:** no fill, underlined text, for low-emphasis actions. **Danger ghost:** the same in red, for destructive actions repeated down a list.
-- **Danger:** white fill, red border and text, only inside a confirm dialog or on a detail page.
-- **Hover / Active / Focus / Loading:** hover lifts to a slightly lighter ink (or stock tint); active nudges down 1px; focus is a 3px ink outline offset 2px (yellow on the ink rail); loading shows a spinner, keeps the button's width and blocks repeat clicks.
+- **Shape:** capsule, 40px minimum height (44px on touch widths, 32px small), semibold label, icon optional.
+- **Primary:** ink glass in light mode (gradient #2D3A5F to #141A2B, white text, a bright top edge, a coloured offset shadow); the highlighter in dark mode (ink text). One per view.
+- **Secondary:** thin glass with a 1px ring and a bright top edge, ink text. The default for row actions.
+- **Ghost:** no fill, secondary ink, glass on hover. **Danger:** secondary with red text, red wash on hover.
+- **Hover / Active / Focus / Loading:** hover lifts the fill and brings up a soft highlight under the pointer (fine pointers only); active scales to 97%; focus is a 3px outline offset 2px (ink in light, yellow in dark); loading shows a spinner, keeps the width and blocks repeat clicks.
 
-### Stamps (status)
-- **Style:** 1.5px border, uppercase 0.75rem bold, 0.07em tracking, 2px corners, icon plus word. Unpaid/Pending ink on highlighter wash; Overdue red on red wash; Paid/Resolved/Active green on white; In Progress blue on blue wash; Deactivated dashed grey.
-- **Large stamp (documents only):** the PAID stamp with its date, rotated about -5 degrees, multiplied into the paper, with slightly roughened edges. Never used in lists.
+### Chips (status)
+- **Style:** capsule, 24px, caption weight, a translucent wash of the state colour with a 1px ring of the same, icon plus word. Unpaid and Pending wear the highlighter wash with ink text.
+- **Quiet statuses:** in long lists the default or finished states (Paid, Resolved, Active, Confirmed) are plain green text with a check, so only Unpaid, Overdue, Pending and In Progress carry a chip.
 
-### Boxed fields
-- A small-caps label above a value inside a 1.5px ink box, joined into a strip with ink dividers. The Amount Due box is the widest and uses the display size; the due date takes the highlighter while the bill is open.
+### Fields
+- **Style:** 46px tall, 14px radius, near-white translucent fill, a 1px border at 3:1 against its surround (ink-blue at 62% in light), label above in sentence case. Optional fields say "Optional".
+- **Focus:** the global 3px outline. **Error:** red border and red inset ring, red message with an icon below, announced to assistive tech, focus moved to the first invalid field.
+- **Disabled / read-only:** well fill, secondary ink.
+- **Choice cards (radio):** 18px radius tiles; the chosen one takes the highlighter wash and a 2px ink ring.
 
-### Ledger tables
-- Header row in stock tint with small-caps labels and an ink rule beneath; 1px soft rules between rows; amounts right-aligned and tabular; actions in the last column. Sub-lines under a value use the meta size. Footer totals sit under a double rule.
+### Segmented controls and tab lists
+- One glass track (capsule, 4px padding) holding semibold items; the yellow thumb slides to the chosen one (240ms), measured from the real item so it also works when the control wraps into two rows on a phone. Counts follow the label. A radio-backed variant draws a single choice, fills the row on wide screens and keeps nothing chosen until the user chooses.
 
-### Dotted-leader summary
-- Label, dotted leader, value; a long value wraps inside its own share of the line rather than running into the label. Used for the landlord's Summary of Account, the tenant's stub and the receipt. A column of leader lines can **foot**: the Summary's "Owed by tenants" adds Unpaid and Overdue, then a double rule, then Amount outstanding in the display size as the total line. There is no separate hero number.
-
-### Inputs / Fields
-- **Style:** small-caps label above, 1.5px ink border, white fill, 2px corners, 44px height; optional fields say "Optional" rather than marking required ones.
-- **Focus:** 3px ink outline offset 2px.
-- **Error:** red border, red message with icon below, announced to assistive tech, focus moved to the first invalid field.
-- **Disabled / read-only:** stock tint fill, soft ink text.
+### Panes, lists and ledgers
+- **Pane:** regular or thick glass, 26px radius, 24px padding (16px on phones). A pane head is one small line: what the record is, and its serial number as a mono capsule.
+- **Lists (`rows`):** an inset grouped list in one pane, hairlines between rows, a disclosure chevron on rows that open something.
+- **Ledgers:** one pane, column headers in tertiary ink and sentence case, hairline rows with a soft hover, amounts right-aligned and tabular, row actions in the last column, a footed total on a tinted row.
+- **Lines:** a label and its value on one line, hairline between; the footed total uses the display size and drops under its label when narrow.
 
 ### Navigation
-- Ink rail with white text, 1.75px icon strokes, wordmark at the top, role label and property switcher below it, count badges (red for overdue). The current item carries a highlighter mark behind its icon and label with ink text. Phone: ink top bar plus a bottom tab bar with the same highlighter mark behind the active icon.
+- **Sidebar:** logo and role chip, the landlord's property switcher, links with 44px rows, count badges (red for overdue work only), then the prototype note, the account, the appearance toggle and Sign out / Reset demo. The current link sits on the sliding yellow thumb with ink text.
+- **Top bar and tab bar (below 1024px):** capsules of glass inset 12px from the edges, content blurred beneath them. The tab bar shows icon and label for each destination with the thumb under the current one.
 
-### Segmented filters and tabs
-- Segmented: boxed, joined buttons; the selected one fills with the highlighter; counts follow the label. A radio-backed variant draws a single choice (the payment method) the same way. Tabs: folder-style, the selected tab has the highlighter on its top edge and joins the page below.
+### Statement and seal (signature component)
+A bill as a statement of account: a pane head with the property and the bill number, the billed-to block, the amount due as the display figure with its state at the right (a chip, or the green seal once paid), inset fact tiles (billing period, issued, due date with the highlighter swipe), then the **well**: a recessed region with the landlord's confirmation form or the tenant's how-to-pay note. When a tenant has other open bills, up to three more panes of glass show beneath the top one, each a little narrower and lower. Confirming a payment is the one authored motion: the well leaves (260ms), the seal sets with a firm settle and a ring that fades outward (520ms), and the receipt summary takes the well's place. Reduced motion shows the result.
 
-### Plain lists
-- `rows`: a 1.5px ink rule on top, soft rules between entries, title in bold, sub-lines in meta size, a stamp or date at the right. Used for open requests, activity, notices on the tenant dashboard and the staff queue. No cards.
+### Receipt pass
+A narrow pass (460px) in thick glass: the landlord's property as the letterhead on a warm highlighter wash, the receipt number in a mono chip, the lines of the payment, the amount received with the seal stamped beside its label, the amount in words, and a footer that names who confirmed it and says RentLink only recorded it. Printing turns it into a plain white sheet with a fine rule.
 
-### Tally
-- Counts beside their stamps in one line (the staff home: Pending, In Progress, Resolved), with the exact SRS status names.
+### Overlays
+- **Dialog:** thick glass, 26px radius, centred, over a dimmed and blurred page; used only to confirm hard-to-undo actions. **Sheet:** the same glass rising from the bottom with a grabber (the phone's More menu).
+- **Toast:** thick glass, 18px radius, a tinted icon disc, bottom right (above the tab bar on phones).
+- **Banner:** a translucent wash of its tone with a 1px ring and an icon; warnings use a lighter highlighter wash.
 
-### Banners, toasts, dialogs, empty states
-- Banners are full 1.5px bordered boxes on a tinted wash with an icon (no side stripes). Toasts are ink bars with a highlighter icon, bottom right (above the tab bar on phones). Dialogs are the native `<dialog>`, used only to confirm destructive or hard-to-undo actions. Empty states say what belongs there and what to do next, with numbered steps on first run.
-
-### Statement and Stub (signature component)
-A bill rendered as a printed statement: an ink header band (property, "Statement of account", bill number in mono), the billed-to block and status stamp, a strip of boxed fields (billing period, issued, due date, amount due), then a perforated tear line with a scissors mark and the **stub** beneath it. In a narrow strip the Amount Due box comes first. For the landlord the stub is the confirmation form: it repeats the bill number and amount, then date paid, amount received, payment method as joined check-boxes with nothing pre-selected (the method goes into a record that can't be edited), and a reference. For the tenant the stub is the how-to-pay note, then the payment summary once paid. Confirming plays the one signature motion (about 0.6s): the stub separates along the perforation (260ms), the PAID stamp lands with its date, and the receipt summary takes its place (320ms). On a wide statement the PAID stamp is larger and pressed across the edge above the boxed fields. Reduced motion shows the result without the movement.
-
-### Receipt slip
-A narrow slip with paper-tooth edges. The landlord's property is the letterhead and the slip says whose copy it is (Landlord's or Tenant's copy); RentLink appears only as the recorder in the footer. The receipt number is in red mono, then dotted-leader lines, the amount in numerals and in words, and a PAID date stamp overlapping the total box (below it, on a phone, so it never covers a word). Printing hides all application chrome.
-
-### Activity log (request timeline)
-A ruled logbook, newest first: date and time in mono on the left, a small ink square per entry (a highlighter check for Resolved), who did it, and any repair note in a tinted box. Visible to the tenant.
+### Timeline, avatar and logo
+- **Activity log:** a connected timeline: a dot per entry joined by a hairline, the date and time at the left, who did it, any repair note in an inset tile; Resolved gets a green check disc.
+- **Avatar:** initials on a tinted glass disc, the tint chosen from the name.
+- **Logo:** the house in a notched ticket stub, now ink glass with a sheen and a rim, with the highlighter bar beneath; the wordmark sets "Link" on a yellow glass chip.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep the perforation, stamp and header-band grammar on documents (bills, receipts, tickets, notices, the summary) and plain, standard UI everywhere else.
-- **Do** show every serial number (BL-, RC-, MR-) in the monospaced face and keep it visible on its document.
-- **Do** pair every status color with an icon and the status word.
+- **Do** keep the highlighter to marks, selection and the brand, and ink for text and the primary action.
+- **Do** use thick glass wherever people read or type, thin glass for controls, and measure contrast against the pixels behind the text.
+- **Do** keep blur to floating layers and give every glass surface a solid fallback.
+- **Do** pair every state colour with an icon and the word.
+- **Do** show every serial number (BL-, RC-, MR-) in the monospaced face and keep it on one line.
 - **Do** use the real ₱ sign with tabular numerals, right-aligned in ledgers.
-- **Do** make repeated row actions secondary or ghost; reserve the ink primary button for one action per view.
-- **Do** keep motion between 150 and 250ms, except the one tear-and-stamp sequence (about 600ms), and remove it entirely under reduced motion.
-- **Do** let long lists show only the exceptions: quiet text for Paid, Resolved, Active and Confirmed; stamps for the states that need a look.
+- **Do** keep motion to 150 to 520ms with an exponential ease-out and no overshoot, the thumb's glide and the seal's settle being the only flourishes, and remove them under reduced motion.
+- **Do** let long lists show only the exceptions: quiet text for Paid, Resolved, Active and Confirmed; chips for the states that need a look.
 
 ### Don't:
-- **Don't** use rounded cards, soft drop shadows, gradients, or glass; the category's blue KPI-tile dashboard is the look this system refuses.
-- **Don't** use highlighter yellow as text color, or let it fill more than a mark or a single navigation item.
-- **Don't** use stamp colors for decoration or hover.
+- **Don't** put glass inside glass, add a card inside a pane, or blur content panes that sit on the smooth field.
+- **Don't** use yellow as a text colour on light surfaces, or let a screen carry more than a handful of marks.
+- **Don't** use gradient text, uppercase tracked labels, side-stripe borders or zero-offset glows.
 - **Don't** imply that the app sends anything (no "email this bill", "notify tenant", "remind"), moves money, or verifies a payment on its own. The landlord's confirmation is the only record.
-- **Don't** put the large stamp, rotation or a tear line on lists, forms or navigation. (The rail's notched edge and the sign-in demo stub are the only two echoes, and they are not to be copied elsewhere.)
-- **Don't** put an eyebrow over a list page's title, or over every section.
+- **Don't** put the seal on lists, forms or navigation; it belongs to a paid bill and its receipt.
 - **Don't** pre-select a value that will be written into an uneditable record.
+- **Don't** reintroduce the paper design: perforations, rubber stamps, double rules, dotted leaders, 2px corners.

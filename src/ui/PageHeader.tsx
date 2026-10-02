@@ -1,5 +1,5 @@
 import type { ReactNode } from 'react'
-import { ArrowLeft } from 'lucide-react'
+import { ChevronLeft } from 'lucide-react'
 import { Link } from 'react-router'
 import { useDocumentTitle } from './hooks'
 
@@ -18,7 +18,7 @@ export function PageHeader({ eyebrow, title, meta, actions, back }: PageHeaderPr
     <div>
       {back ? (
         <Link className="back-link" to={back.to}>
-          <ArrowLeft size={16} strokeWidth={2.25} aria-hidden="true" />
+          <ChevronLeft size={18} strokeWidth={2.25} aria-hidden="true" />
           {back.label}
         </Link>
       ) : null}

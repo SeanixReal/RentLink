@@ -4,18 +4,18 @@ import { Link } from 'react-router'
 import { formatDate, relativeDay, todayISO } from '@/domain/dates'
 import { formatPeso } from '@/domain/money'
 import { isOpen } from '@/domain/maintenance'
-import { HowToPayStub } from '@/features/billing/TenantBills'
+import { HowToPayWell } from '@/features/billing/TenantBills'
 import { Statement } from '@/features/billing/Statement'
 import { latestLine } from '@/features/maintenance/util'
 import { useApp, useMe } from '@/store/AppStore'
 import { useTenantScope } from '@/store/scopes'
 import { Banner } from '@/ui/Banner'
 import { ButtonLink } from '@/ui/Button'
-import { Band } from '@/ui/Document'
+import { PaneHead } from '@/ui/Pane'
 import { EmptyState } from '@/ui/EmptyState'
 import { PageHeader } from '@/ui/PageHeader'
 import { Serial } from '@/ui/Serial'
-import { RequestStamp } from '@/ui/Stamp'
+import { RequestChip } from '@/ui/Chip'
 
 export function TenantDashboard() {
   const { ix } = useApp()
@@ -79,8 +79,7 @@ export function TenantDashboard() {
                 unit={nextUnit}
                 property={nextProperty}
                 stackedUnder={open.length - 1}
-                tearLabel="How to pay"
-                stub={<HowToPayStub landlord={scope.landlord} />}
+                well={<HowToPayWell landlord={scope.landlord} />}
               />
               <p className="muted">
                 {open.length > 1 ? (
@@ -92,9 +91,9 @@ export function TenantDashboard() {
               </p>
             </>
           ) : (
-            <section className="sheet sheet--doc" aria-label="Your statement">
-              <Band>Your statement</Band>
-              <div className="sheet__body">
+            <section className="pane" aria-label="Your statement">
+              <PaneHead>Your statement</PaneHead>
+              <div className="pane__body">
                 <p className="statement__name">You’re all paid up</p>
                 <p className="muted">
                   No bills are waiting.
@@ -163,7 +162,7 @@ export function TenantDashboard() {
                         {latestLine(r, name) ? <span className="row-link__sub">{latestLine(r, name)}</span> : null}
                       </span>
                       <span className="row-link__aside">
-                        <RequestStamp status={r.status} />
+                        <RequestChip status={r.status} />
                       </span>
                     </Link>
                   </li>

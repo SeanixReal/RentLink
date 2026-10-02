@@ -1,19 +1,24 @@
-/* Printing a receipt, a statement or a payment list: only the document, none of the app. */
+/* Printing a receipt, a statement or a payment list: only the record, none of the glass. */
 @page {
   margin: 14mm;
 }
 
 @media print {
   :root {
-    --desk: #ffffff;
+    color-scheme: light;
   }
 
+  html,
   body {
-    background: #ffffff;
-    color: var(--ink);
+    background: #ffffff !important;
+    color: #141a2b;
   }
 
-  .rail,
+  body::before {
+    display: none;
+  }
+
+  .sidebar,
   .topbar,
   .tabbar,
   .scope-inline,
@@ -24,14 +29,15 @@
   .toolbar,
   .tabs,
   .menu-sheet,
+  .auth__theme,
   .no-print,
   .form-actions,
   .btn {
     display: none !important;
   }
 
-  .shell {
-    display: block;
+  .shell__body {
+    margin-left: 0;
   }
 
   .main {
@@ -41,32 +47,46 @@
   .page {
     max-width: none;
     gap: 16px;
+    animation: none;
   }
 
-  .sheet--doc,
-  .receipt {
-    box-shadow: none;
-    filter: none;
+  /* Glass becomes plain paper: a white sheet with a fine rule */
+  .pane,
+  .rows,
+  .ledger-wrap,
+  .receipt,
+  .statement {
+    background: #ffffff !important;
+    box-shadow: none !important;
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+    border: 1px solid #141a2b;
   }
 
-  .sheet__band {
-    background: #15181f !important;
-    color: #ffffff !important;
-    -webkit-print-color-adjust: exact;
-    print-color-adjust: exact;
+  .pane::before,
+  .pane::after,
+  .rows::before,
+  .rows::after,
+  .ledger-wrap::before,
+  .ledger-wrap::after {
+    display: none;
   }
 
-  .stub {
-    background: #ffffff;
+  .statement-layer {
+    display: none;
   }
 
-  .tear__notch {
+  .well,
+  .fact,
+  .receipt__total {
     background: #ffffff;
   }
 
   .mark,
-  .stamp,
-  .paid-stamp {
+  .chip,
+  .paid-seal,
+  .serial,
+  .receipt__no-value {
     -webkit-print-color-adjust: exact;
     print-color-adjust: exact;
   }
@@ -80,19 +100,9 @@
     justify-items: start;
   }
 
-  .receipt::before,
-  .receipt::after {
-    display: none;
-  }
-
   .receipt {
     width: 100%;
     max-width: 440px;
-    border: 1px solid var(--ink);
-  }
-
-  .ledger-wrap {
-    border-color: var(--ink);
   }
 
   .ledger tbody tr {
@@ -100,6 +110,7 @@
   }
 
   a {
+    color: inherit;
     text-decoration: none;
   }
 }

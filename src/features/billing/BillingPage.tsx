@@ -16,7 +16,7 @@ import { Money } from '@/ui/Money'
 import { PageHeader } from '@/ui/PageHeader'
 import { Segmented } from '@/ui/Segmented'
 import { Serial } from '@/ui/Serial'
-import { BillStamp } from '@/ui/Stamp'
+import { BillChip } from '@/ui/Chip'
 
 type Filter = 'all' | 'Unpaid' | 'Overdue' | 'Paid'
 
@@ -95,11 +95,12 @@ export function BillingPage() {
         </>
       ),
     },
-    { key: 'no', header: 'Bill no.', low: true, render: (r) => <Serial>{r.bill.billNo}</Serial> },
-    { key: 'period', header: 'Period', render: (r) => periodLabel(r.bill.period) },
+    { key: 'no', header: 'Bill no.', lower: true, render: (r) => <Serial>{r.bill.billNo}</Serial> },
+    { key: 'period', header: 'Period', low: true, nowrap: true, render: (r) => periodLabel(r.bill.period) },
     {
       key: 'due',
       header: 'Due',
+      nowrap: true,
       render: (r) => (
         <>
           <span className="ledger__primary">{formatDate(r.bill.dueDate)}</span>
@@ -108,7 +109,7 @@ export function BillingPage() {
       ),
     },
     { key: 'amount', header: 'Amount', numeric: true, render: (r) => <Money value={r.bill.amountDue} /> },
-    { key: 'status', header: 'Status', render: (r) => <BillStamp status={r.status} quiet /> },
+    { key: 'status', header: 'Status', render: (r) => <BillChip status={r.status} quiet /> },
     {
       key: 'actions',
       header: 'Actions',

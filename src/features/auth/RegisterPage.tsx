@@ -6,10 +6,10 @@ import type { Role } from '@/domain/types'
 import { HOME } from '@/layout/nav'
 import { useApp } from '@/store/AppStore'
 import { Banner } from '@/ui/Banner'
-import { Band } from '@/ui/Document'
 import { Button } from '@/ui/Button'
 import { ChoiceGroup, PasswordField, TextField } from '@/ui/Field'
 import { Logo } from '@/ui/Logo'
+import { ThemeToggle } from '@/ui/ThemeToggle'
 import { useDocumentTitle, useFocusFirstInvalid } from '@/ui/hooks'
 import { useToast } from '@/ui/Toast'
 
@@ -59,11 +59,18 @@ export function RegisterPage() {
 
   return (
     <main className="auth" id="main">
+      <div className="auth__orbs" aria-hidden="true">
+        <span className="auth__orb--hi" />
+        <span className="auth__orb--ink" />
+        <span className="auth__orb--violet" />
+      </div>
+      <div className="auth__theme">
+        <ThemeToggle />
+      </div>
       <div className="auth__logo">
         <Logo />
       </div>
-      <section className="sheet sheet--doc auth-single" aria-labelledby="register-title">
-        <Band>Create account</Band>
+      <section className="pane auth-single" aria-labelledby="register-title">
         <form ref={formRef} className="auth-form__body" onSubmit={onSubmit} noValidate>
           <div className="auth-form__intro">
             <h1 id="register-title" className="auth-title">
