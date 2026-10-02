@@ -39,7 +39,7 @@
   left: var(--s-4);
   width: var(--sidebar-w);
   display: none;
-  border-radius: 30px;
+  border-radius: 34px;
   overflow: hidden;
 }
 

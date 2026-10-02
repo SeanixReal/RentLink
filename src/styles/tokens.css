@@ -2,15 +2,15 @@
   DIRECTION CONTRACT: "The Clear Record" (Liquid Glass)
 
   THESIS: RentLink is one pane that landlord and tenant both look through. Every layer is
-  liquid glass over a soft colour field, and confirming a payment is the one act that
-  seals a pane green and numbers a receipt. It refuses the flat white admin template
-  and the paper metaphor it replaces.
+  clear liquid glass over a vivid colour field, and confirming a payment is the one act
+  that seals a pane green and numbers a receipt. It refuses the flat white admin template
+  and the paper metaphor it replaced.
 
-  OWN-WORLD: Translucent panes with a luminous 1px rim (bright at opposite corners),
-  long soft offset shadows, concentric radii and capsule controls, a floating sidebar,
-  top bar and tab bar. RentLink's own pair stays: deep ink-navy and the yellow
-  highlighter, now glass (the "Link" chip, the sliding selection, the due-date mark).
-  Status colours stay green, red and blue. Inter (SF on Apple), mono for serial numbers.
+  OWN-WORLD: Clear, colourful glass: the field shows through, edges are thick and bright
+  with an iridescent rim (blue, pink, mint, peach), light pools at the bottom of a pane,
+  shadows are tinted by the colour above them, controls are indigo or clear capsules.
+  RentLink's own pair stays: ink-navy and the yellow highlighter (the "Link" chip, the
+  sliding selection, the due-date mark). Inter (SF on Apple), mono for serial numbers.
 
   STORY: The landlord sees what is owed, confirms a payment in two moves, and both sides
   hold the same numbered receipt. The tenant sees one amount and one date.
@@ -18,17 +18,18 @@
   FIRST VIEWPORT: Floating glass sidebar; a large page title; the summary pane over the
   colour field; bills waiting for payment below. On a phone, a floating top bar and tab bar.
 
-  FORM: Pinned by the user (Apple Liquid Glass, keep the RentLink identity). No concept roll.
+  FORM: Pinned by the user (Apple Liquid Glass, kept RentLink's identity, then made clearer
+  and more colourful from three reference images). No concept roll.
 */
 
 :root {
   /* Follows the system; html[data-theme] (set by the theme toggle) overrides it. */
   color-scheme: light dark;
 
-  /* ---------- Ink: text ---------- */
-  --ink: light-dark(#141a2b, #f4f6fc);
-  --ink-2: light-dark(#3a4563, rgb(232 236 252 / 0.78));
-  --ink-3: light-dark(#55607a, rgb(232 236 252 / 0.66));
+  /* ---------- Ink: text. Tinted indigo, never neutral grey ---------- */
+  --ink: light-dark(#141a2b, #f3f4ff);
+  --ink-2: light-dark(#313a70, rgb(232 234 255 / 0.9));
+  --ink-3: light-dark(#4a5288, rgb(232 234 255 / 0.78));
   /* The brand ink in both schemes: text that sits on the yellow highlighter */
   --ink-fixed: #141a2b;
 
@@ -41,61 +42,91 @@
   /* ---------- State colours (text, and a translucent wash behind it) ---------- */
   --green: light-dark(#0f6b3f, #7fe3a6);
   --green-wash: light-dark(rgb(52 199 89 / 0.2), rgb(52 199 89 / 0.2));
-  --red: light-dark(#b3261e, #ff9a92);
+  --red: light-dark(#b3261e, #ffaaa3);
   --red-wash: light-dark(rgb(255 59 48 / 0.14), rgb(255 69 58 / 0.22));
-  --blue: light-dark(#1d4fb8, #a9c4ff);
-  --blue-wash: light-dark(rgb(29 79 184 / 0.12), rgb(120 160 255 / 0.2));
-  --link: light-dark(#1d4fb8, #a9c4ff);
+  --blue: light-dark(#3a40c4, #c2c6ff);
+  --blue-wash: light-dark(rgb(76 82 230 / 0.14), rgb(120 128 255 / 0.22));
+  --link: light-dark(#3238b6, #c4c8ff);
   --focus: light-dark(#141a2b, #ffe14d);
 
-  /* ---------- Glass ---------- */
-  --field: light-dark(#e8ebf3, #090d18);
-  --glass-thin: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.07));
-  --glass: light-dark(rgb(255 255 255 / 0.66), rgb(28 35 62 / 0.62));
-  --glass-thick: light-dark(rgb(255 255 255 / 0.8), rgb(22 28 50 / 0.8));
-  --glass-clear: light-dark(rgb(255 255 255 / 0.76), rgb(18 23 44 / 0.8));
-  --glass-solid: light-dark(#f4f6fc, #141a30);
-  --glass-hover: light-dark(rgb(255 255 255 / 0.62), rgb(255 255 255 / 0.12));
-  --glass-well: light-dark(rgb(255 255 255 / 0.46), rgb(255 255 255 / 0.05));
+  /* ---------- Glass: clear, so the colour field shows through ---------- */
+  --field: light-dark(#ebe9ff, #090a26);
+  --glass-thin: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.06));
+  --glass: light-dark(rgb(255 255 255 / 0.44), rgb(54 58 140 / 0.36));
+  --glass-thick: light-dark(rgb(255 255 255 / 0.64), rgb(42 46 116 / 0.58));
+  --glass-clear: light-dark(rgb(255 255 255 / 0.5), rgb(26 30 90 / 0.8));
+  --glass-float: light-dark(rgb(255 255 255 / 0.44), rgb(40 44 112 / 0.58));
+  --chip-base: light-dark(rgb(255 255 255 / 0.62), rgb(20 24 70 / 0.34));
+  --placeholder: light-dark(#4a5288, rgb(232 234 255 / 0.88));
+  --glass-solid: light-dark(#f4f5ff, #151839);
+  --glass-hover: light-dark(rgb(255 255 255 / 0.56), rgb(255 255 255 / 0.13));
+  --glass-well: light-dark(rgb(255 255 255 / 0.3), rgb(255 255 255 / 0.05));
   --edge-hi: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.34));
-  --rim-1: light-dark(rgb(255 255 255 / 0.98), rgb(255 255 255 / 0.46));
-  --rim-2: light-dark(rgb(255 255 255 / 0.4), rgb(255 255 255 / 0.1));
-  --rim-3: light-dark(rgb(255 255 255 / 0.22), rgb(255 255 255 / 0.05));
-  --rim-4: light-dark(rgb(255 255 255 / 0.85), rgb(255 255 255 / 0.26));
-  --sheen: light-dark(rgb(255 255 255 / 0.55), rgb(255 255 255 / 0.1));
-  --edge-glow: light-dark(rgb(255 255 255 / 0.6), rgb(255 255 255 / 0.1));
-  --hairline: light-dark(rgb(20 26 43 / 0.07), rgb(255 255 255 / 0.06));
-  --line: light-dark(rgb(20 26 43 / 0.1), rgb(255 255 255 / 0.1));
-  --line-strong: light-dark(rgb(20 26 43 / 0.18), rgb(255 255 255 / 0.2));
-  --field-fill: light-dark(rgb(255 255 255 / 0.82), rgb(255 255 255 / 0.07));
-  --field-border: light-dark(rgb(58 69 99 / 0.62), rgb(232 236 252 / 0.45));
-  --scrim: light-dark(rgb(20 26 43 / 0.3), rgb(2 4 10 / 0.55));
+  --edge-glow: light-dark(rgb(255 255 255 / 0.7), rgb(180 190 255 / 0.14));
+  --bevel: light-dark(rgb(255 255 255 / 0.55), rgb(200 205 255 / 0.16));
+  --glint-warm: light-dark(rgb(255 190 130 / 0.6), rgb(255 160 110 / 0.28));
 
-  /* Shadows are offset and soft, never a zero-offset halo */
-  --shadow-0: light-dark(rgb(20 26 43 / 0.06), rgb(0 0 0 / 0.3));
-  --shadow-1: light-dark(rgb(40 56 120 / 0.14), rgb(0 0 0 / 0.38));
-  --shadow-2: light-dark(rgb(40 56 120 / 0.2), rgb(0 0 0 / 0.46));
-  --shadow-pane: 0 1px 1px var(--shadow-0), 0 8px 20px -6px var(--shadow-1), 0 24px 48px -20px var(--shadow-2);
-  --shadow-float: 0 2px 3px var(--shadow-0), 0 14px 30px -8px var(--shadow-1), 0 34px 64px -24px var(--shadow-2);
+  /* The iridescent rim: light bends into colour where the glass is thick */
+  --rim-white: light-dark(rgb(255 255 255 / 1), rgb(255 255 255 / 0.62));
+  --rim-blue: light-dark(rgb(120 176 255 / 0.95), rgb(120 160 255 / 0.85));
+  --rim-pink: light-dark(rgb(255 168 214 / 0.9), rgb(255 120 190 / 0.7));
+  --rim-mint: light-dark(rgb(130 238 212 / 0.9), rgb(90 230 205 / 0.65));
+  --rim-peach: light-dark(rgb(255 198 148 / 0.9), rgb(255 170 110 / 0.6));
 
-  /* Primary button: ink glass in light, the highlighter itself in dark */
-  --primary-top: light-dark(#2d3a5f, #ffeb7a);
-  --primary-bottom: light-dark(#141a2b, #ffd52e);
-  --primary-top-hover: light-dark(#3a4876, #fff097);
-  --primary-bottom-hover: light-dark(#1d2540, #ffdc4d);
-  --on-primary: light-dark(#ffffff, #141a2b);
-  --primary-ring: light-dark(rgb(20 26 43 / 0.9), rgb(255 210 31 / 0.9));
-  --primary-shadow: light-dark(rgb(20 26 43 / 0.45), rgb(255 210 31 / 0.35));
+  --rim-ring: conic-gradient(
+    from 215deg,
+    var(--rim-blue),
+    var(--rim-white) 15%,
+    var(--rim-pink) 33%,
+    var(--rim-white) 48%,
+    var(--rim-mint) 65%,
+    var(--rim-white) 80%,
+    var(--rim-peach) 93%,
+    var(--rim-blue)
+  );
+
+  /* Light inside a pane: a glint along the top edge, a sheen, light pooled at the bottom,
+     and a cool-to-warm dispersion across the diagonal */
+  --glint: light-dark(rgb(255 255 255 / 0.95), rgb(255 255 255 / 0.3));
+  --sheen: light-dark(rgb(255 255 255 / 0.5), rgb(255 255 255 / 0.1));
+  --glow-bottom: light-dark(rgb(255 255 255 / 0.36), rgb(190 180 255 / 0.1));
+  --tint-cool: light-dark(rgb(120 176 255 / 0.2), rgb(90 130 255 / 0.18));
+  --tint-warm: light-dark(rgb(255 178 150 / 0.22), rgb(255 110 180 / 0.14));
+
+  --hairline: light-dark(rgb(70 80 180 / 0.1), rgb(255 255 255 / 0.08));
+  --line: light-dark(rgb(50 60 150 / 0.13), rgb(255 255 255 / 0.11));
+  --line-strong: light-dark(rgb(50 60 150 / 0.22), rgb(255 255 255 / 0.2));
+  --field-fill: light-dark(rgb(255 255 255 / 0.72), rgb(255 255 255 / 0.08));
+  --field-border: light-dark(rgb(58 66 130 / 0.6), rgb(232 234 255 / 0.46));
+  --scrim: light-dark(rgb(30 34 90 / 0.3), rgb(3 4 24 / 0.58));
+
+  /* Shadows are offset and soft, and tinted by the colour above them (indigo in light) */
+  --shadow-0: light-dark(rgb(50 60 160 / 0.08), rgb(0 0 0 / 0.3));
+  --shadow-1: light-dark(rgb(86 94 214 / 0.22), rgb(0 0 30 / 0.46));
+  --shadow-2: light-dark(rgb(86 94 214 / 0.28), rgb(0 0 30 / 0.56));
+  --shadow-pane: 0 1px 1px var(--shadow-0), 0 10px 24px -8px var(--shadow-1), 0 30px 56px -24px var(--shadow-2);
+  --shadow-float: 0 2px 3px var(--shadow-0), 0 16px 34px -10px var(--shadow-1), 0 40px 72px -28px var(--shadow-2);
+
+  /* Primary button: indigo glass in both schemes, white text at 4.5:1 or better.
+     Hover goes a little deeper rather than lighter, to keep that contrast. */
+  --primary-top: #565ae6;
+  --primary-bottom: #3d41cc;
+  --primary-top-hover: #4c50dc;
+  --primary-bottom-hover: #3539c2;
+  --on-primary: #ffffff;
+  --primary-ring: light-dark(rgb(60 64 200 / 0.85), rgb(150 156 255 / 0.7));
+  --primary-shadow: rgb(70 74 220 / 0.55);
 
   /* The logo's ink-glass stub: lifted in dark so it still reads against dark glass */
   --logo-a: light-dark(#3b4878, #6574b0);
   --logo-b: light-dark(#141a2b, #2b3665);
 
-  /* The colour field the glass sits on (role pages shift the hues) */
-  --wp-a: light-dark(#a3c2ff, rgb(42 76 255 / 0.5));
-  --wp-b: light-dark(#c8b4ff, rgb(122 60 255 / 0.36));
-  --wp-c: light-dark(#ffe18a, rgb(190 140 0 / 0.3));
-  --wp-d: light-dark(#a4ead9, rgb(0 160 150 / 0.3));
+  /* The colour field the glass sits on: a vivid mesh (role pages shift the hues) */
+  --wp-a: light-dark(#7db3ff, rgb(52 96 255 / 0.62));
+  --wp-b: light-dark(#bb96ff, rgb(150 70 255 / 0.5));
+  --wp-c: light-dark(#ffc77a, rgb(255 150 60 / 0.22));
+  --wp-d: light-dark(#7fe6cc, rgb(20 200 230 / 0.32));
+  --wp-e: light-dark(#ff9ccb, rgb(255 60 160 / 0.28));
 
   /* ---------- Type ---------- */
   --font-sans: -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Inter Variable', 'RL Peso', system-ui, 'Segoe UI', Roboto, sans-serif;
@@ -121,10 +152,10 @@
   --s-8: 64px;
 
   /* ---------- Shape: concentric radii, capsules for controls ---------- */
-  --r-xl: 32px;
-  --r-lg: 26px;
-  --r-md: 18px;
-  --r-sm: 12px;
+  --r-xl: 36px;
+  --r-lg: 30px;
+  --r-md: 22px;
+  --r-sm: 14px;
   --r-xs: 8px;
   --r-pill: 999px;
 
@@ -153,22 +184,25 @@
 
 /* Each role gets its own hue in the field, so switching accounts feels like switching rooms */
 :root[data-role='tenant'] {
-  --wp-a: light-dark(#a9e3dc, rgb(0 160 150 / 0.42));
-  --wp-b: light-dark(#c9dcff, rgb(42 76 255 / 0.38));
-  --wp-c: light-dark(#ffe9a0, rgb(190 140 0 / 0.32));
-  --wp-d: light-dark(#d8ecff, rgb(60 120 255 / 0.3));
+  --wp-a: light-dark(#8fe3d6, rgb(20 190 190 / 0.46));
+  --wp-b: light-dark(#a9c4ff, rgb(60 100 255 / 0.42));
+  --wp-c: light-dark(#ffe08a, rgb(230 170 40 / 0.26));
+  --wp-d: light-dark(#bfe6ff, rgb(70 150 255 / 0.32));
+  --wp-e: light-dark(#ffc0e0, rgb(255 90 170 / 0.24));
 }
 
 :root[data-role='staff'] {
-  --wp-a: light-dark(#ffd9b8, rgb(220 110 20 / 0.36));
-  --wp-b: light-dark(#ffc9d9, rgb(220 50 110 / 0.3));
-  --wp-c: light-dark(#ffe9a0, rgb(190 140 0 / 0.32));
-  --wp-d: light-dark(#cfc5ff, rgb(110 70 240 / 0.34));
+  --wp-a: light-dark(#ffc59a, rgb(240 120 30 / 0.4));
+  --wp-b: light-dark(#ffadcf, rgb(240 60 130 / 0.34));
+  --wp-c: light-dark(#ffe08a, rgb(230 170 40 / 0.26));
+  --wp-d: light-dark(#cdbfff, rgb(120 80 255 / 0.4));
+  --wp-e: light-dark(#a8d8ff, rgb(60 140 255 / 0.28));
 }
 
 :root[data-role='admin'] {
-  --wp-a: light-dark(#c9c8ff, rgb(90 70 240 / 0.46));
-  --wp-b: light-dark(#a9c6ff, rgb(42 76 255 / 0.4));
-  --wp-c: light-dark(#e6c8ff, rgb(170 60 230 / 0.3));
-  --wp-d: light-dark(#bfd0e8, rgb(40 110 170 / 0.32));
+  --wp-a: light-dark(#bdb8ff, rgb(100 80 255 / 0.5));
+  --wp-b: light-dark(#98beff, rgb(50 100 255 / 0.44));
+  --wp-c: light-dark(#e3b8ff, rgb(180 70 240 / 0.32));
+  --wp-d: light-dark(#a3e6f0, rgb(40 180 220 / 0.32));
+  --wp-e: light-dark(#ffb8dc, rgb(255 80 170 / 0.24));
 }

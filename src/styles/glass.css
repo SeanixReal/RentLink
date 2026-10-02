@@ -3,8 +3,9 @@ html {
   background: var(--field);
 }
 
-/* Smooth and static on purpose: the glass reads as glass because the colour moves under it
-   as you scroll, and a smooth field means the content panes need no blur (cheap on phones). */
+/* A vivid mesh, smooth and static on purpose: the glass reads as glass because the colour shows
+   through it and moves under it as you scroll, and a smooth field means the content panes need no
+   blur (cheap on phones). */
 body::before {
   content: '';
   position: fixed;
@@ -12,16 +13,18 @@ body::before {
   z-index: -1;
   pointer-events: none;
   background:
-    radial-gradient(70vmax 60vmax at 6% -8%, var(--wp-a), transparent 62%),
-    radial-gradient(60vmax 52vmax at 104% 2%, var(--wp-b), transparent 60%),
-    radial-gradient(64vmax 56vmax at 98% 106%, var(--wp-c), transparent 62%),
-    radial-gradient(58vmax 50vmax at -6% 102%, var(--wp-d), transparent 62%), var(--field);
+    radial-gradient(72vmax 62vmax at 4% -10%, var(--wp-a), transparent 64%),
+    radial-gradient(60vmax 52vmax at 106% 0%, var(--wp-b), transparent 62%),
+    radial-gradient(54vmax 46vmax at 104% 54%, var(--wp-e), transparent 64%),
+    radial-gradient(64vmax 54vmax at 96% 108%, var(--wp-c), transparent 64%),
+    radial-gradient(60vmax 52vmax at -8% 104%, var(--wp-d), transparent 64%), var(--field);
 }
 
 /* ---------- The glass surface ---------- */
-/* Panes, floating bars and overlays share one recipe: a translucent fill, a soft sheen from the top,
-   and a 1px rim that catches light at opposite corners. Glass is never nested in glass: inside a
-   pane there are hairlines and inset fills, not more panes. */
+/* Panes, floating bars and overlays share one recipe: a clear fill the colour field shows through,
+   light inside it (a glint along the top edge, a sheen, light pooled at the bottom, a cool-to-warm
+   dispersion), a thick bright iridescent rim, and a shadow tinted by the colour above it. Glass is never
+   nested in glass: inside a pane there are hairlines and inset fills, not more panes. */
 .pane,
 .float,
 .rows,
@@ -34,6 +37,9 @@ body::before {
   background: var(--glass);
   box-shadow:
     0 0 0 1px var(--hairline),
+    inset 0 1px 0 var(--edge-hi),
+    inset 0 0 0 1.5px var(--bevel),
+    inset 0 -1px 0 var(--edge-glow),
     var(--shadow-pane);
 }
 
@@ -45,23 +51,23 @@ body::before {
   position: relative;
 }
 
-/* Floating layers also glow faintly along their inner edge, the way glass catches light where it bends */
+/* Floating layers glow faintly along their inner edge, the way glass catches light where it bends */
 .float,
 .dialog,
 .menu-sheet,
 .toast {
   box-shadow:
     0 0 0 1px var(--hairline),
-    inset 0 0 14px -2px var(--edge-glow),
+    inset 0 1px 0 var(--edge-hi),
+    inset 0 0 0 1.5px var(--bevel),
+    inset 0 0 22px -2px var(--edge-glow),
     var(--shadow-float);
+  -webkit-backdrop-filter: blur(28px) saturate(1.9);
+  backdrop-filter: blur(28px) saturate(1.9);
 }
 
-.float,
-.dialog,
-.menu-sheet,
-.toast {
-  -webkit-backdrop-filter: blur(26px) saturate(1.7);
-  backdrop-filter: blur(26px) saturate(1.7);
+.float {
+  background: var(--glass-float);
 }
 
 .dialog,
@@ -75,8 +81,23 @@ body::before {
   inset: 0;
   z-index: -1;
   border-radius: inherit;
-  background: linear-gradient(180deg, var(--sheen), transparent 42%);
+  background:
+    radial-gradient(64% 22px at 50% 0, var(--glint), transparent 74%),
+    linear-gradient(180deg, var(--sheen), transparent 36%),
+    linear-gradient(0deg, var(--glow-bottom), transparent 30%),
+    linear-gradient(135deg, var(--tint-cool), transparent 40%, transparent 60%, var(--tint-warm));
   pointer-events: none;
+}
+
+.float::before,
+.dialog::before,
+.menu-sheet::before {
+  background:
+    radial-gradient(64% 22px at 50% 0, var(--glint), transparent 74%),
+    radial-gradient(46% 16px at 50% 100%, var(--glint-warm), transparent 76%),
+    linear-gradient(180deg, var(--sheen), transparent 36%),
+    linear-gradient(0deg, var(--glow-bottom), transparent 30%),
+    linear-gradient(135deg, var(--tint-cool), transparent 40%, transparent 60%, var(--tint-warm));
 }
 
 :is(.pane, .float, .rows, .ledger-wrap, .toast, .empty, .dialog, .menu-sheet)::after {
@@ -85,8 +106,34 @@ body::before {
   inset: 0;
   z-index: 1;
   border-radius: inherit;
-  padding: 1px;
-  background: linear-gradient(140deg, var(--rim-1) 0%, var(--rim-2) 26%, var(--rim-3) 62%, var(--rim-4) 100%);
+  padding: 1.5px;
+  background: var(--rim-ring);
+  -webkit-mask:
+    linear-gradient(#000 0 0) content-box,
+    linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask:
+    linear-gradient(#000 0 0) content-box exclude,
+    linear-gradient(#000 0 0);
+  pointer-events: none;
+}
+
+/* The same iridescent rim on the small glass things: avatars, sign-in tiles, back links, the theme track */
+.avatar,
+.demo,
+.back-link,
+.theme {
+  position: relative;
+}
+
+:is(.avatar, .demo, .back-link, .theme)::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  border-radius: inherit;
+  padding: 1.5px;
+  background: var(--rim-ring);
   -webkit-mask:
     linear-gradient(#000 0 0) content-box,
     linear-gradient(#000 0 0);
@@ -99,7 +146,8 @@ body::before {
 
 /* ---------- The sliding highlighter ---------- */
 /* One element behind the active item of a nav, tab bar, segmented control or tab list. useThumb()
-   measures the active child into these variables; the move is the signature motion of the interface. */
+   measures the active child into these variables; the move is the signature motion of the interface.
+   RentLink's yellow, as a piece of jelly-like glass: bright top edge, light pooled at the bottom, a glint. */
 .thumb {
   position: absolute;
   z-index: 0;
@@ -110,13 +158,22 @@ body::before {
   transform: translate3d(var(--thumb-x, 0px), var(--thumb-y, 0px), 0);
   opacity: var(--thumb-o, 0);
   border-radius: var(--thumb-r, var(--r-pill));
-  background: linear-gradient(180deg, var(--hi) 0%, var(--hi-2) 100%);
+  background: linear-gradient(180deg, #fff07a 0%, var(--hi) 38%, var(--hi-2) 100%);
   box-shadow:
-    inset 0 1px 0 rgb(255 255 255 / 0.65),
-    inset 0 -1px 0 rgb(120 90 0 / 0.18),
-    0 0 0 1px rgb(120 90 0 / 0.16),
-    0 6px 14px -6px rgb(150 110 0 / 0.55);
+    inset 0 1.5px 0 rgb(255 255 255 / 0.9),
+    inset 0 -7px 10px -5px rgb(255 168 0 / 0.55),
+    0 0 0 1px rgb(150 100 0 / 0.2),
+    0 12px 22px -8px rgb(255 160 0 / 0.65);
   pointer-events: none;
+}
+
+.thumb::after {
+  content: '';
+  position: absolute;
+  inset: 2px 12% auto;
+  height: 42%;
+  border-radius: inherit;
+  background: linear-gradient(180deg, rgb(255 255 255 / 0.7), rgb(255 255 255 / 0));
 }
 
 [data-thumb-anim] > .thumb {
@@ -142,10 +199,12 @@ body::before {
   :root {
     --glass: var(--glass-solid);
     --glass-thick: var(--glass-solid);
-    --glass-thin: light-dark(#eceff7, #1d2542);
-    --glass-hover: light-dark(#ffffff, #262f52);
-    --glass-well: light-dark(#eceff7, #19203b);
-    --field-fill: light-dark(#ffffff, #10152a);
+    --glass-clear: var(--glass-solid);
+    --glass-float: var(--glass-solid);
+    --glass-thin: light-dark(#eceeff, #1d2150);
+    --glass-hover: light-dark(#ffffff, #262b62);
+    --glass-well: light-dark(#eceeff, #1a1e48);
+    --field-fill: light-dark(#ffffff, #10132f);
   }
 
   .float,
@@ -161,9 +220,11 @@ body::before {
   :root {
     --glass: var(--glass-solid);
     --glass-thick: var(--glass-solid);
-    --hairline: light-dark(rgb(20 26 43 / 0.5), rgb(255 255 255 / 0.55));
-    --line: light-dark(rgb(20 26 43 / 0.4), rgb(255 255 255 / 0.4));
-    --line-strong: light-dark(rgb(20 26 43 / 0.6), rgb(255 255 255 / 0.6));
+    --glass-clear: var(--glass-solid);
+    --glass-float: var(--glass-solid);
+    --hairline: light-dark(rgb(40 50 150 / 0.5), rgb(255 255 255 / 0.55));
+    --line: light-dark(rgb(40 50 150 / 0.4), rgb(255 255 255 / 0.4));
+    --line-strong: light-dark(rgb(40 50 150 / 0.6), rgb(255 255 255 / 0.6));
     --ink-3: var(--ink-2);
   }
 
@@ -200,5 +261,9 @@ body::before {
   .thumb {
     background: Highlight;
     box-shadow: none;
+  }
+
+  .thumb::after {
+    display: none;
   }
 }

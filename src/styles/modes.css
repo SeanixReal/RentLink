@@ -30,6 +30,12 @@
     border: 1px solid GrayText;
   }
 
+  .btn::after,
+  .seg::after,
+  :is(.avatar, .demo, .back-link, .theme)::after {
+    display: none;
+  }
+
   .thumb {
     forced-color-adjust: none;
     background: Highlight;

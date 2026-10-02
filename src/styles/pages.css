@@ -272,19 +272,35 @@
   border-radius: 50%;
 }
 
+/* Glossy glass spheres: a specular crescent at the top, light pooled underneath, a bright inner rim */
+.auth__orbs span::after {
+  content: '';
+  position: absolute;
+  inset: 7% 16% auto 12%;
+  height: 36%;
+  border-radius: 50%;
+  background: radial-gradient(70% 100% at 40% 0, rgb(255 255 255 / 0.85), rgb(255 255 255 / 0) 72%);
+  transform: rotate(-14deg);
+}
+
 .auth__orb--hi {
   width: clamp(200px, 26vw, 360px);
   aspect-ratio: 1;
   left: max(-60px, 3vw);
   top: 150px;
-  background: radial-gradient(
-    circle at 32% 26%,
-    light-dark(#fff8c4, #ffeb8a) 0%,
-    var(--hi) 36%,
-    light-dark(#f2b400, #d99a00) 78%,
-    light-dark(#d99a00, #8a5f00) 100%
-  );
-  box-shadow: 0 40px 60px -30px light-dark(rgb(180 130 0 / 0.5), rgb(0 0 0 / 0.5));
+  background:
+    radial-gradient(60% 50% at 50% 100%, rgb(255 150 60 / 0.55), transparent 70%),
+    radial-gradient(
+      circle at 32% 26%,
+      light-dark(#fff8c4, #f1dd8a) 0%,
+      light-dark(var(--hi), #e8c030) 34%,
+      light-dark(#ffc400, #c28a00) 74%,
+      light-dark(#f29a00, #9a6000) 100%
+    );
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.4),
+    inset -18px -26px 56px rgb(255 255 255 / 0.22),
+    0 44px 70px -30px light-dark(rgb(255 150 0 / 0.55), rgb(255 150 0 / 0.35));
 }
 
 .auth__orb--ink {
@@ -292,13 +308,19 @@
   aspect-ratio: 1;
   right: max(-90px, -2vw);
   bottom: 40px;
-  background: radial-gradient(
-    circle at 30% 24%,
-    light-dark(#9db8ff, #7f9dff) 0%,
-    light-dark(#3a58d6, #3552cc) 46%,
-    light-dark(#141a2b, #0e1330) 100%
-  );
-  box-shadow: 0 40px 70px -30px light-dark(rgb(30 50 150 / 0.55), rgb(0 0 0 / 0.6));
+  background:
+    radial-gradient(60% 50% at 50% 100%, rgb(255 120 200 / 0.5), transparent 70%),
+    radial-gradient(
+      circle at 30% 24%,
+      light-dark(#b7c2ff, #98a4ff) 0%,
+      light-dark(#6f78ff, #5d66ec) 36%,
+      light-dark(#4247de, #3a3fcc) 72%,
+      light-dark(#2a2d9e, #23268a) 100%
+    );
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.4),
+    inset -18px -26px 56px rgb(255 255 255 / 0.2),
+    0 44px 74px -30px light-dark(rgb(70 74 220 / 0.6), rgb(70 74 220 / 0.45));
 }
 
 .auth__orb--violet {
@@ -306,13 +328,13 @@
   aspect-ratio: 1;
   right: 12vw;
   top: 70px;
-  background: radial-gradient(
-    circle at 30% 26%,
-    light-dark(#f6dcff, #e7c4ff) 0%,
-    light-dark(#b07cff, #9a63f2) 55%,
-    light-dark(#5b35b8, #3d2390) 100%
-  );
-  box-shadow: 0 30px 50px -28px light-dark(rgb(90 50 180 / 0.5), rgb(0 0 0 / 0.5));
+  background:
+    radial-gradient(60% 50% at 50% 100%, rgb(120 220 255 / 0.5), transparent 70%),
+    radial-gradient(circle at 30% 26%, #ffe0f6 0%, #f08cff 40%, #b05cf0 76%, #7a3ad0 100%);
+  box-shadow:
+    inset 0 0 0 2px rgb(255 255 255 / 0.4),
+    inset -12px -18px 36px rgb(255 255 255 / 0.2),
+    0 30px 50px -26px light-dark(rgb(160 70 230 / 0.55), rgb(160 70 230 / 0.4));
 }
 
 .auth__theme {
