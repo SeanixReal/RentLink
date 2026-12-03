@@ -19,6 +19,16 @@ single-page-app rewrites in `vercel.json`. Share the address above. The per-depl
 that Vercel lists are behind Vercel sign-in. The GitHub repository is private; add teammates under
 Settings → Collaborators.
 
+## Install on iPhone or iPad
+
+Open the live demo in Safari, tap **Share**, then **Add to Home Screen**. RentLink includes a web app
+manifest and iOS home-screen icon. It opens as a standalone web app, but it does not include offline
+caching.
+
+Demo changes are stored in `localStorage` on that device. iOS keeps Home Screen web app storage separate
+from Safari, so data created in Safari does not automatically appear in the installed app. Storage may
+also be cleared by the user or the operating system; this prototype does not sync or back up demo data.
+
 ## Run it
 
 ```bash
